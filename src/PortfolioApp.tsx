@@ -67,6 +67,9 @@ export function PortfolioApp() {
   })
   const openerRef = useRef<HTMLButtonElement | null>(null)
   const closeBtnRef = useRef<HTMLButtonElement | null>(null)
+  const stripViewportRef = useRef<HTMLDivElement | null>(null)
+  const stripTouchPausedRef = useRef(false)
+  const stripResumeTimerRef = useRef<number | null>(null)
 
   const SLIDE_DURATION_MS = 4000
 
@@ -130,6 +133,77 @@ export function PortfolioApp() {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  // Deter casual image downloads (right-click, drag-to-desktop, long-press save)
+  useEffect(() => {
+    const onContextMenu = (event: MouseEvent) => {
+      const target = event.target as HTMLElement | null
+      if (
+        target?.closest(
+          'img, .hero-banner, .filmstrip-img-btn, .still-image-btn, .story-banner, .home-panoramic-banner, .lightbox-image-wrap',
+        )
+      ) {
+        event.preventDefault()
+      }
+    }
+    const onDragStart = (event: DragEvent) => {
+      const target = event.target as HTMLElement | null
+      if (target?.tagName === 'IMG' || target?.closest('picture, figure, .lightbox-image-wrap')) {
+        event.preventDefault()
+      }
+    }
+    document.addEventListener('contextmenu', onContextMenu)
+    document.addEventListener('dragstart', onDragStart)
+    return () => {
+      document.removeEventListener('contextmenu', onContextMenu)
+      document.removeEventListener('dragstart', onDragStart)
+    }
+  }, [])
+
+  // Continuous, mobile-safe film strip auto-scroll (avoids iOS WebKit max-layer-width freeze)
+  useEffect(() => {
+    if (page !== 'home' || lightbox || stripPaused || prefersReducedMotion) {
+      return
+    }
+    const viewport = stripViewportRef.current
+    if (!viewport) return
+
+    let frameId = 0
+    let lastTime = performance.now()
+    let subPixel = 0
+    const pxPerSecond = 48
+
+    const tick = (now: number) => {
+      const dt = Math.min(now - lastTime, 64)
+      lastTime = now
+
+      if (!stripTouchPausedRef.current) {
+        const halfWidth = viewport.scrollWidth / 2
+        if (halfWidth > 0) {
+          subPixel += (pxPerSecond * dt) / 1000
+          if (subPixel >= 1) {
+            const step = Math.floor(subPixel)
+            subPixel -= step
+            viewport.scrollLeft += step
+            if (viewport.scrollLeft >= halfWidth) {
+              viewport.scrollLeft -= halfWidth
+            }
+          }
+        }
+      }
+
+      frameId = window.requestAnimationFrame(tick)
+    }
+
+    frameId = window.requestAnimationFrame(tick)
+    return () => {
+      window.cancelAnimationFrame(frameId)
+      if (stripResumeTimerRef.current !== null) {
+        window.clearTimeout(stripResumeTimerRef.current)
+        stripResumeTimerRef.current = null
+      }
+    }
+  }, [page, lightbox, stripPaused, prefersReducedMotion])
 
   function navigateTo(nextPage: PageView) {
     setPage(nextPage)
@@ -492,58 +566,73 @@ export function PortfolioApp() {
                 </div>
               </div>
 
-              <div className="filmstrip-viewport">
+              <div className="filmstrip-shell">
                 <div className="filmstrip-sprockets" aria-hidden="true" />
                 <div
-                  className={`filmstrip-track ${stripPaused ? 'is-paused' : ''}`}
+                  ref={stripViewportRef}
+                  className="filmstrip-viewport"
+                  onTouchStart={() => {
+                    stripTouchPausedRef.current = true
+                    if (stripResumeTimerRef.current !== null) {
+                      window.clearTimeout(stripResumeTimerRef.current)
+                    }
+                  }}
+                  onTouchEnd={() => {
+                    stripResumeTimerRef.current = window.setTimeout(() => {
+                      stripTouchPausedRef.current = false
+                    }, 1800)
+                  }}
                 >
-                  {[0, 1].map(copy => (
-                    <div
-                      key={copy}
-                      className="filmstrip-group"
-                      aria-hidden={copy === 1 ? 'true' : undefined}
-                    >
-                      {stripPhotos.map((photo, idx) => (
-                        <figure key={`${copy}-${photo.id}`} className="filmstrip-frame">
-                          <div className="filmstrip-frame-code">
-                            <span>{pad(idx + 1)}A</span>
-                            <span>{categoryLabels[photo.category]}</span>
-                          </div>
-                          <button
-                            type="button"
-                            className="filmstrip-img-btn"
-                            tabIndex={copy === 1 ? -1 : 0}
-                            aria-label={`View fullsize ${photo.title}`}
-                            aria-haspopup="dialog"
-                            onClick={e =>
-                              openLightbox(stripPhotos, photo.id, 'Selected Stills', e.currentTarget)
-                            }
-                          >
-                            <img
-                              src={imageSource(photo)}
-                              alt={photo.alt}
-                              width={photo.width}
-                              height={photo.height}
-                              style={
-                                photo.objectPosition
-                                  ? { objectPosition: photo.objectPosition }
-                                  : undefined
+                  <div className="filmstrip-track">
+                    {[0, 1].map(copy => (
+                      <div
+                        key={copy}
+                        className="filmstrip-group"
+                        aria-hidden={copy === 1 ? 'true' : undefined}
+                      >
+                        {stripPhotos.map((photo, idx) => (
+                          <figure key={`${copy}-${photo.id}`} className="filmstrip-frame">
+                            <div className="filmstrip-frame-code">
+                              <span>{pad(idx + 1)}A</span>
+                              <span>{categoryLabels[photo.category]}</span>
+                            </div>
+                            <button
+                              type="button"
+                              className="filmstrip-img-btn"
+                              tabIndex={copy === 1 ? -1 : 0}
+                              aria-label={`View fullsize ${photo.title}`}
+                              aria-haspopup="dialog"
+                              onClick={e =>
+                                openLightbox(stripPhotos, photo.id, 'Selected Stills', e.currentTarget)
                               }
-                              loading="eager"
-                            />
-                            <span className="still-hover-label" aria-hidden="true">
-                              <span className="still-hover-title">{photo.title}</span>
-                              <span className="still-hover-sub">View Fullsize</span>
-                            </span>
-                          </button>
-                          <figcaption className="filmstrip-caption">
-                            <span>{photo.title}</span>
-                            <span className="filmstrip-location">{photo.location}</span>
-                          </figcaption>
-                        </figure>
-                      ))}
-                    </div>
-                  ))}
+                            >
+                              <img
+                                src={imageSource(photo)}
+                                alt={photo.alt}
+                                width={photo.width}
+                                height={photo.height}
+                                draggable={false}
+                                style={
+                                  photo.objectPosition
+                                    ? { objectPosition: photo.objectPosition }
+                                    : undefined
+                                }
+                                loading="eager"
+                              />
+                              <span className="still-hover-label" aria-hidden="true">
+                                <span className="still-hover-title">{photo.title}</span>
+                                <span className="still-hover-sub">View Fullsize</span>
+                              </span>
+                            </button>
+                            <figcaption className="filmstrip-caption">
+                              <span>{photo.title}</span>
+                              <span className="filmstrip-location">{photo.location}</span>
+                            </figcaption>
+                          </figure>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
                 </div>
                 <div className="filmstrip-sprockets" aria-hidden="true" />
               </div>
@@ -770,7 +859,9 @@ export function PortfolioApp() {
                   alt={activePhoto.alt}
                   width={activePhoto.width}
                   height={activePhoto.height}
+                  draggable={false}
                 />
+                <div className="photo-guard" aria-hidden="true" />
               </div>
 
               <button

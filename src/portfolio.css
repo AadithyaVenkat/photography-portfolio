@@ -51,6 +51,23 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
+img {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+
+.photo-guard {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
 button:focus-visible,
 a:focus-visible {
   outline: 2px solid var(--accent);
@@ -563,13 +580,23 @@ a:focus-visible {
   text-transform: uppercase;
 }
 
-.filmstrip-viewport {
+.filmstrip-shell {
   background: #141a17;
   color: #edf2ec;
   border-top: 1px solid #26312b;
   border-bottom: 1px solid #26312b;
   padding: 14px 0;
-  overflow: hidden;
+}
+
+.filmstrip-viewport {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.filmstrip-viewport::-webkit-scrollbar {
+  display: none;
 }
 
 .filmstrip-sprockets {
@@ -590,7 +617,6 @@ a:focus-visible {
 .filmstrip-track {
   display: flex;
   width: max-content;
-  will-change: transform;
 }
 
 .filmstrip-group {
@@ -684,27 +710,7 @@ a:focus-visible {
   white-space: nowrap;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .filmstrip-track {
-    animation: filmstrip-scroll 42s linear infinite;
-  }
-  .filmstrip-track.is-paused {
-    animation-play-state: paused;
-  }
-  @keyframes filmstrip-scroll {
-    from {
-      transform: translate3d(0, 0, 0);
-    }
-    to {
-      transform: translate3d(-50%, 0, 0);
-    }
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .filmstrip-viewport {
-    overflow-x: auto;
-  }
   .filmstrip-group[aria-hidden='true'] {
     display: none;
   }
@@ -1055,6 +1061,7 @@ a:focus-visible {
 }
 
 .lightbox-image-wrap {
+  position: relative;
   height: 100%;
   width: 100%;
   min-height: 0;
