@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { ArrowLeft, ArrowRight, Pause, Play, X } from 'lucide-react'
 import {
+  aboutPortrait,
   categoryLabels,
   imageSource,
   journalStories,
@@ -31,7 +32,7 @@ function InstagramIcon({ size = 16 }: { size?: number }) {
   )
 }
 
-type PageView = 'home' | 'stills' | 'stories'
+type PageView = 'home' | 'gallery' | 'stories'
 
 interface LightboxState {
   sequence: Photo[]
@@ -52,7 +53,8 @@ export function PortfolioApp() {
   const [page, setPage] = useState<PageView>(() => {
     if (typeof window === 'undefined') return 'home'
     const param = new URLSearchParams(window.location.search).get('page')
-    if (param === 'stills' || param === 'stories') return param
+    if (param === 'gallery' || param === 'stills') return 'gallery'
+    if (param === 'stories') return 'stories'
     return 'home'
   })
   const [scrolled, setScrolled] = useState(false)
@@ -77,11 +79,11 @@ export function PortfolioApp() {
     () =>
       [
         'DSC07252',
+        'DSC05237',
         'FireFall_Yosemite',
         'DSC03956',
         'DSC09829',
-        'DSC09888-2',
-        'IMG_6103',
+        'Penny_Backer_Texas',
         'DSC05891',
       ]
         .map(id => photos.find(photo => photo.id === id))
@@ -92,18 +94,18 @@ export function PortfolioApp() {
   const stripPhotos = useMemo(
     () =>
       [
-        'DSC00736',
+        'DSC09784',
         'DSC09507',
+        'IMG_2755',
         'DSC05836',
         'DSC01739',
+        'IMG_2643',
         'DSC09971',
-        'DSC05612',
+        'IMG_3465',
+        'DSC09888-2',
         'DSC00234',
-        'Mirror_Lake',
-        'DSC08598',
-        'DSC05707',
-        'DSC06246',
-        'IMG_6047',
+        'IMG_6103',
+        'IMG_0480',
       ]
         .map(id => photos.find(photo => photo.id === id))
         .filter((photo): photo is Photo => Boolean(photo)),
@@ -140,7 +142,7 @@ export function PortfolioApp() {
       const target = event.target as HTMLElement | null
       if (
         target?.closest(
-          'img, .hero-banner, .filmstrip-img-btn, .still-image-btn, .story-banner, .home-panoramic-banner, .lightbox-image-wrap',
+          'img, .hero-banner, .about-portrait-frame, .filmstrip-img-btn, .still-image-btn, .story-banner, .home-panoramic-banner, .lightbox-image-wrap',
         )
       ) {
         event.preventDefault()
@@ -311,10 +313,10 @@ export function PortfolioApp() {
           <button
             type="button"
             className="nav-btn"
-            aria-current={page === 'stills' ? 'page' : undefined}
-            onClick={() => navigateTo('stills')}
+            aria-current={page === 'gallery' ? 'page' : undefined}
+            onClick={() => navigateTo('gallery')}
           >
-            Stills
+            Gallery
           </button>
           <button
             type="button"
@@ -424,9 +426,9 @@ export function PortfolioApp() {
                   <button
                     type="button"
                     className="ghost-cta"
-                    onClick={() => navigateTo('stills')}
+                    onClick={() => navigateTo('gallery')}
                   >
-                    View Stills
+                    View Gallery
                   </button>
                   <button
                     type="button"
@@ -498,47 +500,62 @@ export function PortfolioApp() {
               </div>
             </section>
 
-            {/* Centered Editorial Bio Statement */}
-            <section className="statement-band" id="about" aria-labelledby="bio-heading">
-              <h2 className="statement-headline" id="bio-heading">
-                Aadithya Venkatanarayanan is a Redmond-based engineer &amp; photographer,
-                documenting alpine alpenglow, volcanic coastlines, and blue-hour cities.
-              </h2>
-              <p className="statement-copy">
-                Away from building cloud networking systems, this space is dedicated to chasing
-                fleeting light—from glacial peaks in the Canadian Rockies and interior Alaska to
-                Hawaiʻi’s volcanic summits and autumn nights in Old Québec.
-              </p>
-              <div className="statement-links">
-                <button
-                  type="button"
-                  className="ghost-cta dark"
-                  onClick={() => navigateTo('stills')}
-                >
-                  View Stills
-                </button>
-                <a
-                  className="ghost-cta dark"
-                  href={INSTAGRAM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <InstagramIcon size={15} />
-                  <span>@aadithyaphotography</span>
-                </a>
+            {/* About Me Band with Portrait */}
+            <section className="about-band" id="about" aria-labelledby="bio-heading">
+              <div className="about-portrait-frame">
+                <img
+                  src={`${import.meta.env.BASE_URL}${aboutPortrait.image}`}
+                  alt={aboutPortrait.alt}
+                  width={aboutPortrait.width}
+                  height={aboutPortrait.height}
+                  draggable={false}
+                  loading="lazy"
+                />
+                <span className="about-portrait-caption">{aboutPortrait.location}</span>
+              </div>
+
+              <div className="about-copy-col">
+                <p className="section-kicker">About Me</p>
+                <h2 className="statement-headline" id="bio-heading">
+                  Aadithya Venkatanarayanan is a Redmond-based engineer &amp; photographer,
+                  documenting alpine alpenglow, volcanic coastlines, and blue-hour cities.
+                </h2>
+                <p className="statement-copy">
+                  Away from building cloud networking systems, this space is dedicated to chasing
+                  fleeting light—from glacial peaks in the Cascades, Rockies, and interior Alaska to
+                  Hawaiʻi’s volcanic summits, desert canyons, and twilight cities around the world.
+                </p>
+                <div className="statement-links">
+                  <button
+                    type="button"
+                    className="ghost-cta dark"
+                    onClick={() => navigateTo('gallery')}
+                  >
+                    Explore Gallery
+                  </button>
+                  <a
+                    className="ghost-cta dark"
+                    href={INSTAGRAM_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <InstagramIcon size={15} />
+                    <span>@aadithyaphotography</span>
+                  </a>
+                </div>
               </div>
             </section>
 
-            {/* Moving Horizontal Film Strip of Stills on Home */}
+            {/* Moving Horizontal Film Strip on Home */}
             <section
               className="filmstrip-section"
-              aria-labelledby="home-stills-heading"
+              aria-labelledby="home-gallery-heading"
             >
               <div className="filmstrip-header">
                 <div>
                   <p className="section-kicker">Selected Work</p>
-                  <h2 className="section-title" id="home-stills-heading">
-                    Stills
+                  <h2 className="section-title" id="home-gallery-heading">
+                    Gallery
                   </h2>
                 </div>
                 <div className="filmstrip-actions">
@@ -559,7 +576,7 @@ export function PortfolioApp() {
                   <button
                     type="button"
                     className="ghost-cta dark"
-                    onClick={() => navigateTo('stills')}
+                    onClick={() => navigateTo('gallery')}
                   >
                     View All ({pad(photos.length)})
                   </button>
@@ -603,7 +620,7 @@ export function PortfolioApp() {
                               aria-label={`View fullsize ${photo.title}`}
                               aria-haspopup="dialog"
                               onClick={e =>
-                                openLightbox(stripPhotos, photo.id, 'Selected Stills', e.currentTarget)
+                                openLightbox(stripPhotos, photo.id, 'Selected Work', e.currentTarget)
                               }
                             >
                               <img
@@ -666,18 +683,18 @@ export function PortfolioApp() {
         )}
 
         {/* ==================================================================
-            STILLS PAGE (Modeled on scott-kranz.com/stills)
+            GALLERY PAGE
             ================================================================== */}
-        {page === 'stills' && (
-          <section className="stills-section page-offset" id="stills" aria-labelledby="stills-heading">
+        {page === 'gallery' && (
+          <section className="stills-section page-offset" id="gallery" aria-labelledby="gallery-heading">
             <div className="section-header-center">
               <p className="section-kicker">Portfolio</p>
-              <h1 className="section-title" id="stills-heading">
-                Stills
+              <h1 className="section-title" id="gallery-heading">
+                Gallery
               </h1>
             </div>
 
-            <div className="stills-filter-row" role="group" aria-label="Filter stills by category">
+            <div className="stills-filter-row" role="group" aria-label="Filter gallery by category">
               {(
                 [
                   ['all', `All (${pad(photos.length)})`],
@@ -712,7 +729,7 @@ export function PortfolioApp() {
                       openLightbox(
                         visiblePhotos,
                         photo.id,
-                        category === 'all' ? 'All Stills' : categoryLabels[category],
+                        category === 'all' ? 'All Photographs' : categoryLabels[category],
                         e.currentTarget,
                       )
                     }
