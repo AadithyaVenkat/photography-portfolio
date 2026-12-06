@@ -1,0 +1,817 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { AnimatePresence, MotionConfig, motion } from 'motion/react'
+import { ArrowLeft, ArrowRight, Pause, Play, X } from 'lucide-react'
+import {
+  categoryLabels,
+  imageSource,
+  journalStories,
+  photos,
+  type Category,
+  type JournalStory,
+  type Photo,
+} from './photos'
+
+function InstagramIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  )
+}
+
+type PageView = 'home' | 'stills' | 'stories'
+
+interface LightboxState {
+  sequence: Photo[]
+  photoId: string
+  seriesTitle: string
+}
+
+const INSTAGRAM_URL = 'https://www.instagram.com/aadithyaphotography/'
+const pad = (value: number) => String(value).padStart(2, '0')
+
+function getStoryPhotos(story: JournalStory): Photo[] {
+  return story.photoIds
+    .map(id => photos.find(photo => photo.id === id))
+    .filter((photo): photo is Photo => Boolean(photo))
+}
+
+export function PortfolioApp() {
+  const [page, setPage] = useState<PageView>(() => {
+    if (typeof window === 'undefined') return 'home'
+    const param = new URLSearchParams(window.location.search).get('page')
+    if (param === 'stills' || param === 'stories') return param
+    return 'home'
+  })
+  const [scrolled, setScrolled] = useState(false)
+  const [category, setCategory] = useState<Category | 'all'>('all')
+  const [lightbox, setLightbox] = useState<LightboxState | null>(null)
+  const [heroIndex, setHeroIndex] = useState(0)
+  const [heroPaused, setHeroPaused] = useState(false)
+  const [stripPaused, setStripPaused] = useState(false)
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(() => {
+    if (typeof window === 'undefined') return false
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  })
+  const openerRef = useRef<HTMLButtonElement | null>(null)
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null)
+
+  const SLIDE_DURATION_MS = 4000
+
+  const heroSlides = useMemo(
+    () =>
+      ['29', '16', '43', '28', '11']
+        .map(id => photos.find(photo => photo.id === id))
+        .filter((photo): photo is Photo => Boolean(photo)),
+    [],
+  )
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const onChange = () => setPrefersReducedMotion(mq.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+
+  useEffect(() => {
+    if (page !== 'home' || lightbox || heroPaused || prefersReducedMotion) {
+      return
+    }
+    const timer = window.setInterval(() => {
+      setHeroIndex(prev => (prev + 1) % heroSlides.length)
+    }, SLIDE_DURATION_MS)
+    return () => window.clearInterval(timer)
+  }, [page, lightbox, heroPaused, prefersReducedMotion, heroSlides.length, heroIndex])
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  function navigateTo(nextPage: PageView) {
+    setPage(nextPage)
+    const url = new URL(window.location.href)
+    if (nextPage === 'home') {
+      url.searchParams.delete('page')
+    } else {
+      url.searchParams.set('page', nextPage)
+    }
+    url.hash = ''
+    window.history.replaceState({}, '', url)
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
+  }
+
+  const visiblePhotos = useMemo(() => {
+    return category === 'all' ? photos : photos.filter(photo => photo.category === category)
+  }, [category])
+
+  const heroPhoto = heroSlides[heroIndex] ?? photos[0]!
+  const bannerPhoto = photos.find(p => p.id === '11') ?? photos[1]!
+  const solidNav = page !== 'home' || scrolled
+
+  function openLightbox(
+    sequence: Photo[],
+    photoId: string,
+    seriesTitle: string,
+    trigger: HTMLButtonElement | null,
+  ) {
+    openerRef.current = trigger
+    setLightbox({ sequence, photoId, seriesTitle })
+    document.body.classList.add('lightbox-open')
+  }
+
+  function closeLightbox() {
+    setLightbox(null)
+    document.body.classList.remove('lightbox-open')
+    requestAnimationFrame(() => {
+      openerRef.current?.focus({ preventScroll: true })
+    })
+  }
+
+  useEffect(() => {
+    if (!lightbox) return
+    closeBtnRef.current?.focus({ preventScroll: true })
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (!lightbox) return
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        closeLightbox()
+      } else if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+        event.preventDefault()
+        const delta = event.key === 'ArrowRight' ? 1 : -1
+        const idx = lightbox.sequence.findIndex(p => p.id === lightbox.photoId)
+        const next =
+          lightbox.sequence[(idx + delta + lightbox.sequence.length) % lightbox.sequence.length]
+        if (next) setLightbox(prev => (prev ? { ...prev, photoId: next.id } : null))
+      }
+    }
+
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [lightbox])
+
+  const activePhoto = useMemo(() => {
+    if (!lightbox) return null
+    return lightbox.sequence.find(p => p.id === lightbox.photoId) ?? lightbox.sequence[0] ?? null
+  }, [lightbox])
+
+  const activeIndex = useMemo(() => {
+    if (!lightbox || !activePhoto) return 0
+    return Math.max(
+      0,
+      lightbox.sequence.findIndex(p => p.id === activePhoto.id),
+    )
+  }, [lightbox, activePhoto])
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
+
+      {/* Minimalist Top Navigation (Scott Kranz header layout + Instagram) */}
+      <header className={`site-nav ${solidNav ? 'is-scrolled' : ''}`}>
+        <button
+          type="button"
+          className="brand-wordmark"
+          onClick={() => navigateTo('home')}
+          aria-label="Aadithya Venkatanarayanan Photography home"
+        >
+          <span className="brand-primary">Aadithya Venkatanarayanan</span>
+          <span className="brand-secondary">Photography</span>
+        </button>
+
+        <nav className="nav-links" aria-label="Primary navigation">
+          <button
+            type="button"
+            className="nav-btn"
+            aria-current={page === 'home' ? 'page' : undefined}
+            onClick={() => navigateTo('home')}
+          >
+            Home
+          </button>
+          <button
+            type="button"
+            className="nav-btn"
+            aria-current={page === 'stills' ? 'page' : undefined}
+            onClick={() => navigateTo('stills')}
+          >
+            Stills
+          </button>
+          <button
+            type="button"
+            className="nav-btn"
+            aria-current={page === 'stories' ? 'page' : undefined}
+            onClick={() => navigateTo('stories')}
+          >
+            Stories
+          </button>
+          <a href="mailto:aadithyavenkat@gmail.com">Contact</a>
+          <a
+            className="nav-social-link"
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram @aadithyaphotography"
+            title="Instagram (@aadithyaphotography)"
+          >
+            <InstagramIcon size={17} />
+          </a>
+        </nav>
+      </header>
+
+      <main id="main-content">
+        {/* ==================================================================
+            LANDING PAGE (Modeled on scott-kranz.com homepage rhythm)
+            Hero Banner -> Centered Bio -> Full-Bleed Showcase Banner -> Footer
+            ================================================================== */}
+        {page === 'home' && (
+          <>
+            <section
+              className="hero-banner"
+              id="home"
+              aria-roledescription="carousel"
+              aria-label="Featured photography showcase"
+            >
+              <AnimatePresence initial={false} mode="sync">
+                <motion.img
+                  key={heroPhoto.id}
+                  className="hero-bg-image"
+                  src={imageSource(heroPhoto)}
+                  alt={heroPhoto.alt}
+                  width={heroPhoto.width}
+                  height={heroPhoto.height}
+                  fetchPriority={heroIndex === 0 ? 'high' : 'auto'}
+                  initial={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, x: '4%', scale: 1.05 }
+                  }
+                  animate={
+                    prefersReducedMotion
+                      ? { opacity: 1 }
+                      : { opacity: 1, x: '0%', scale: 1 }
+                  }
+                  exit={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, x: '-3%' }
+                  }
+                  transition={{ duration: prefersReducedMotion ? 0.3 : 0.9, ease: [0.2, 0, 0, 1] }}
+                />
+              </AnimatePresence>
+              <div className="hero-scrim" aria-hidden="true" />
+
+              <button
+                type="button"
+                className="hero-arrow hero-arrow-prev"
+                aria-label="Previous slide"
+                onClick={() =>
+                  setHeroIndex(prev => (prev - 1 + heroSlides.length) % heroSlides.length)
+                }
+              >
+                <ArrowLeft size={20} strokeWidth={1.75} aria-hidden="true" />
+              </button>
+
+              <button
+                type="button"
+                className="hero-arrow hero-arrow-next"
+                aria-label="Next slide"
+                onClick={() => setHeroIndex(prev => (prev + 1) % heroSlides.length)}
+              >
+                <ArrowRight size={20} strokeWidth={1.75} aria-hidden="true" />
+              </button>
+
+              <div className="hero-content">
+                <AnimatePresence initial={false} mode="wait">
+                  <motion.div
+                    key={heroPhoto.id}
+                    initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
+                    animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+                    exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
+                    transition={{ duration: 0.35, ease: 'easeOut' }}
+                  >
+                    <p className="hero-slide-kicker">
+                      {pad(heroIndex + 1)} / {pad(heroSlides.length)} ·{' '}
+                      {categoryLabels[heroPhoto.category]}
+                    </p>
+                    <h1 className="hero-title" id="hero-heading">
+                      {heroPhoto.title}
+                    </h1>
+                    <p className="hero-subtitle">{heroPhoto.story}</p>
+                  </motion.div>
+                </AnimatePresence>
+
+                <div className="hero-actions">
+                  <button
+                    type="button"
+                    className="ghost-cta"
+                    onClick={() => navigateTo('stills')}
+                  >
+                    View Stills
+                  </button>
+                  <button
+                    type="button"
+                    className="ghost-cta"
+                    onClick={e =>
+                      openLightbox(heroSlides, heroPhoto.id, 'Featured Showcase', e.currentTarget)
+                    }
+                  >
+                    View Fullsize
+                  </button>
+                </div>
+              </div>
+
+              <div className="hero-credit-bar">
+                <div className="hero-carousel-controls">
+                  <button
+                    type="button"
+                    className="hero-pause-btn"
+                    aria-label={heroPaused ? 'Play slideshow' : 'Pause slideshow'}
+                    aria-pressed={heroPaused}
+                    onClick={() => setHeroPaused(prev => !prev)}
+                  >
+                    {heroPaused ? (
+                      <Play size={13} strokeWidth={2} aria-hidden="true" />
+                    ) : (
+                      <Pause size={13} strokeWidth={2} aria-hidden="true" />
+                    )}
+                    <span>{heroPaused ? 'Play' : 'Pause'}</span>
+                  </button>
+
+                  <div className="hero-dots" role="group" aria-label="Choose featured slide">
+                    {heroSlides.map((slide, idx) => {
+                      const isActive = idx === heroIndex
+                      return (
+                        <button
+                          key={slide.id}
+                          type="button"
+                          className="hero-dot"
+                          aria-label={`Slide ${idx + 1}: ${slide.title}`}
+                          aria-pressed={isActive}
+                          onClick={() => setHeroIndex(idx)}
+                        >
+                          <span className="hero-dot-track" aria-hidden="true">
+                            {isActive && (
+                              <motion.span
+                                key={`${slide.id}-${heroPaused ? 'paused' : 'run'}`}
+                                className="hero-dot-fill"
+                                initial={{ scaleX: 0 }}
+                                animate={{
+                                  scaleX: heroPaused || prefersReducedMotion ? 1 : 1,
+                                }}
+                                transition={{
+                                  duration:
+                                    heroPaused || prefersReducedMotion
+                                      ? 0
+                                      : SLIDE_DURATION_MS / 1000,
+                                  ease: 'linear',
+                                }}
+                              />
+                            )}
+                          </span>
+                        </button>
+                      )
+                    })}
+                  </div>
+                </div>
+
+                <a href={heroPhoto.source} target="_blank" rel="noopener noreferrer">
+                  Sample Photo / {heroPhoto.author}
+                </a>
+              </div>
+            </section>
+
+            {/* Centered Editorial Bio Statement */}
+            <section className="statement-band" id="about" aria-labelledby="bio-heading">
+              <h2 className="statement-headline" id="bio-heading">
+                Aadithya Venkatanarayanan is a Vancouver-based engineer &amp; photographer,
+                focusing on landscapes, passing street scenes, and quiet visual storytelling.
+              </h2>
+              <p className="statement-copy">
+                Away from building cloud and edge systems, this space is dedicated to slowing down
+                and observing—following shifting coastal light, mountain ridgelines, and the
+                fleeting geometry of everyday places.
+              </p>
+              <div className="statement-links">
+                <button
+                  type="button"
+                  className="ghost-cta dark"
+                  onClick={() => navigateTo('stills')}
+                >
+                  View Stills
+                </button>
+                <a
+                  className="ghost-cta dark"
+                  href={INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <InstagramIcon size={15} />
+                  <span>@aadithyaphotography</span>
+                </a>
+              </div>
+              <div>
+                <span className="statement-sample-note">
+                  Initial preview uses credited sample photographs via Lorem Picsum &amp; Unsplash
+                </span>
+              </div>
+            </section>
+
+            {/* Moving Horizontal Film Strip of Stills on Home */}
+            <section
+              className="filmstrip-section"
+              aria-labelledby="home-stills-heading"
+            >
+              <div className="filmstrip-header">
+                <div>
+                  <p className="section-kicker">Selected Work</p>
+                  <h2 className="section-title" id="home-stills-heading">
+                    Stills
+                  </h2>
+                </div>
+                <div className="filmstrip-actions">
+                  <button
+                    type="button"
+                    className="filmstrip-pause-btn"
+                    aria-label={stripPaused ? 'Play film strip' : 'Pause film strip'}
+                    aria-pressed={stripPaused}
+                    onClick={() => setStripPaused(prev => !prev)}
+                  >
+                    {stripPaused ? (
+                      <Play size={13} strokeWidth={2} aria-hidden="true" />
+                    ) : (
+                      <Pause size={13} strokeWidth={2} aria-hidden="true" />
+                    )}
+                    <span>{stripPaused ? 'Play Strip' : 'Pause Strip'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="ghost-cta dark"
+                    onClick={() => navigateTo('stills')}
+                  >
+                    View All ({pad(photos.length)})
+                  </button>
+                </div>
+              </div>
+
+              <div className="filmstrip-viewport">
+                <div className="filmstrip-sprockets" aria-hidden="true" />
+                <div
+                  className={`filmstrip-track ${stripPaused ? 'is-paused' : ''}`}
+                >
+                  {[0, 1].map(copy => (
+                    <div
+                      key={copy}
+                      className="filmstrip-group"
+                      aria-hidden={copy === 1 ? 'true' : undefined}
+                    >
+                      {photos.map((photo, idx) => (
+                        <figure key={`${copy}-${photo.id}`} className="filmstrip-frame">
+                          <div className="filmstrip-frame-code">
+                            <span>{pad(idx + 1)}A</span>
+                            <span>{categoryLabels[photo.category]}</span>
+                          </div>
+                          <button
+                            type="button"
+                            className="filmstrip-img-btn"
+                            tabIndex={copy === 1 ? -1 : 0}
+                            aria-label={`View fullsize ${photo.title}`}
+                            aria-haspopup="dialog"
+                            onClick={e =>
+                              openLightbox(photos, photo.id, 'Selected Stills', e.currentTarget)
+                            }
+                          >
+                            <img
+                              src={imageSource(photo)}
+                              alt={photo.alt}
+                              width={photo.width}
+                              height={photo.height}
+                              loading="eager"
+                            />
+                            <span className="still-hover-label" aria-hidden="true">
+                              <span className="still-hover-title">{photo.title}</span>
+                              <span className="still-hover-sub">View Fullsize</span>
+                            </span>
+                          </button>
+                          <figcaption className="filmstrip-caption">
+                            <span>{photo.title}</span>
+                            <a
+                              href={photo.source}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              tabIndex={copy === 1 ? -1 : 0}
+                            >
+                              Sample / {photo.author}
+                            </a>
+                          </figcaption>
+                        </figure>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+                <div className="filmstrip-sprockets" aria-hidden="true" />
+              </div>
+            </section>
+
+            {/* Full-Bleed Panoramic Photography Banner above Footer */}
+            <section className="home-panoramic-banner" aria-label="Featured landscape banner">
+              <img
+                className="story-banner-img"
+                src={imageSource(bannerPhoto)}
+                alt={bannerPhoto.alt}
+                width={bannerPhoto.width}
+                height={bannerPhoto.height}
+                loading="lazy"
+              />
+              <div className="panoramic-scrim" aria-hidden="true" />
+              <div className="panoramic-content">
+                <p className="story-banner-kicker">Visual Essays · 03 Curated Series</p>
+                <h2 className="story-banner-title">Where The World Slows</h2>
+                <button
+                  type="button"
+                  className="ghost-cta"
+                  onClick={() => navigateTo('stories')}
+                >
+                  Explore Stories
+                </button>
+              </div>
+              <a
+                className="panoramic-credit"
+                href={bannerPhoto.source}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Sample Photo / {bannerPhoto.author}
+              </a>
+            </section>
+          </>
+        )}
+
+        {/* ==================================================================
+            STILLS PAGE (Modeled on scott-kranz.com/stills)
+            ================================================================== */}
+        {page === 'stills' && (
+          <section className="stills-section page-offset" id="stills" aria-labelledby="stills-heading">
+            <div className="section-header-center">
+              <p className="section-kicker">Portfolio</p>
+              <h1 className="section-title" id="stills-heading">
+                Stills
+              </h1>
+            </div>
+
+            <div className="stills-filter-row" role="group" aria-label="Filter stills by category">
+              {(
+                [
+                  ['all', `All (${pad(photos.length)})`],
+                  ['landscape', categoryLabels.landscape],
+                  ['street', categoryLabels.street],
+                  ['details', categoryLabels.details],
+                ] as const
+              ).map(([catKey, label]) => (
+                <button
+                  key={catKey}
+                  type="button"
+                  className="filter-tab"
+                  data-filter={catKey}
+                  aria-pressed={category === catKey}
+                  onClick={() => setCategory(catKey)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            <div className="stills-grid">
+              {visiblePhotos.map((photo, index) => (
+                <figure key={photo.id} className="still-tile">
+                  <button
+                    type="button"
+                    className="still-image-btn"
+                    aria-label={`View fullsize ${photo.title}`}
+                    aria-haspopup="dialog"
+                    onClick={e =>
+                      openLightbox(
+                        visiblePhotos,
+                        photo.id,
+                        category === 'all' ? 'All Stills' : categoryLabels[category],
+                        e.currentTarget,
+                      )
+                    }
+                  >
+                    <img
+                      src={imageSource(photo)}
+                      alt={photo.alt}
+                      width={photo.width}
+                      height={photo.height}
+                      loading={index < 3 ? 'eager' : 'lazy'}
+                    />
+                    <span className="still-hover-label" aria-hidden="true">
+                      <span className="still-hover-title">{photo.title}</span>
+                      <span className="still-hover-sub">View Fullsize</span>
+                    </span>
+                  </button>
+                  <figcaption className="still-caption">
+                    <span className="still-caption-title">{photo.title}</span>
+                    <a
+                      className="still-caption-credit"
+                      href={photo.source}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Sample / {photo.author}
+                    </a>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* ==================================================================
+            STORIES PAGE (Full-Bleed Visual Essays)
+            ================================================================== */}
+        {page === 'stories' && (
+          <section className="stories-section page-offset" id="stories" aria-labelledby="stories-heading">
+            <div className="stories-intro">
+              <p className="section-kicker">Visual Essays</p>
+              <h1 className="section-title" id="stories-heading">
+                Featured Stories
+              </h1>
+              <p>
+                Three curated image sequences exploring distance, urban transit, and close-focus
+                natural textures.
+              </p>
+            </div>
+
+            <div className="story-banner-list">
+              {journalStories.map((story, idx) => {
+                const seq = getStoryPhotos(story)
+                const lead = seq[0] ?? photos[0]!
+                return (
+                  <article key={story.id} className="story-banner">
+                    <img
+                      className="story-banner-img"
+                      src={imageSource(lead)}
+                      alt={lead.alt}
+                      width={lead.width}
+                      height={lead.height}
+                      loading="lazy"
+                    />
+                    <div className="story-banner-scrim" aria-hidden="true" />
+                    <div className="story-banner-content">
+                      <p className="story-banner-kicker">
+                        Series {pad(idx + 1)} · {categoryLabels[story.category]} · {pad(seq.length)}{' '}
+                        Frames
+                      </p>
+                      <h2 className="story-banner-title">{story.title}</h2>
+                      <p className="story-banner-excerpt">{story.introduction}</p>
+                      <button
+                        type="button"
+                        className="ghost-cta"
+                        onClick={e => openLightbox(seq, lead.id, story.title, e.currentTarget)}
+                      >
+                        View Series
+                      </button>
+                    </div>
+                  </article>
+                )
+              })}
+            </div>
+          </section>
+        )}
+      </main>
+
+      <footer className="site-footer">
+        <div className="footer-row">
+          <span>© Aadithya Venkatanarayanan Photography {new Date().getFullYear()}</span>
+          <span className="footer-sep">|</span>
+          <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
+            Instagram (@aadithyaphotography)
+          </a>
+          <span className="footer-sep">|</span>
+          <span>
+            Sample photography via{' '}
+            <a href="https://picsum.photos/" target="_blank" rel="noopener noreferrer">
+              Lorem Picsum
+            </a>{' '}
+            &amp;{' '}
+            <a href="https://unsplash.com/" target="_blank" rel="noopener noreferrer">
+              Unsplash
+            </a>
+          </span>
+          <span className="footer-sep">|</span>
+          <a href="mailto:aadithyavenkat@gmail.com">Contact</a>
+        </div>
+      </footer>
+
+      {/* Minimal Full-Screen Lightbox */}
+      <AnimatePresence initial={false}>
+        {lightbox && activePhoto && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="lightbox-title"
+            aria-describedby="lightbox-story"
+            className="lightbox-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+          >
+            <div className="lightbox-top">
+              <span id="viewer-position">
+                {pad(activeIndex + 1)} / {pad(lightbox.sequence.length)} · {lightbox.seriesTitle}
+              </span>
+              <button
+                ref={closeBtnRef}
+                type="button"
+                className="lightbox-icon-btn"
+                id="viewer-close"
+                aria-label="Close photo"
+                title="Close (Escape)"
+                onClick={closeLightbox}
+              >
+                <X size={20} strokeWidth={1.75} aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="lightbox-stage">
+              <button
+                type="button"
+                className="lightbox-icon-btn"
+                id="viewer-previous"
+                aria-label="Previous photo"
+                onClick={() => {
+                  const prevIdx =
+                    (activeIndex - 1 + lightbox.sequence.length) % lightbox.sequence.length
+                  const prevPhoto = lightbox.sequence[prevIdx]
+                  if (prevPhoto) setLightbox(prev => (prev ? { ...prev, photoId: prevPhoto.id } : null))
+                }}
+              >
+                <ArrowLeft size={20} strokeWidth={1.75} aria-hidden="true" />
+              </button>
+
+              <div className="lightbox-image-wrap">
+                <img
+                  id="viewer-image"
+                  src={imageSource(activePhoto)}
+                  alt={activePhoto.alt}
+                  width={activePhoto.width}
+                  height={activePhoto.height}
+                />
+              </div>
+
+              <button
+                type="button"
+                className="lightbox-icon-btn"
+                id="viewer-next"
+                aria-label="Next photo"
+                onClick={() => {
+                  const nextIdx = (activeIndex + 1) % lightbox.sequence.length
+                  const nextPhoto = lightbox.sequence[nextIdx]
+                  if (nextPhoto) setLightbox(prev => (prev ? { ...prev, photoId: nextPhoto.id } : null))
+                }}
+              >
+                <ArrowRight size={20} strokeWidth={1.75} aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="lightbox-caption">
+              <div>
+                <h2 id="lightbox-title">{activePhoto.title}</h2>
+                <p id="lightbox-story">
+                  {activePhoto.story} — {activePhoto.fieldNote}
+                </p>
+              </div>
+              <a
+                className="lightbox-credit"
+                href={activePhoto.source}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {activePhoto.sample ? 'Sample Photo by ' : 'Photo by '}
+                {activePhoto.author}
+              </a>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </MotionConfig>
+  )
+}
