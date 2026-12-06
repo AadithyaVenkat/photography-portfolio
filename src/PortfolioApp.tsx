@@ -72,7 +72,36 @@ export function PortfolioApp() {
 
   const heroSlides = useMemo(
     () =>
-      ['29', '16', '43', '28', '11']
+      [
+        'DSC07252',
+        'FireFall_Yosemite',
+        'DSC09335',
+        'DSC05891',
+        'DSC01514',
+        'DSC01848',
+        'DSC08456',
+      ]
+        .map(id => photos.find(photo => photo.id === id))
+        .filter((photo): photo is Photo => Boolean(photo)),
+    [],
+  )
+
+  const stripPhotos = useMemo(
+    () =>
+      [
+        'DSC00736',
+        'Mirror_Lake',
+        'DSC08598',
+        'DSC05707',
+        'DSC09117',
+        'DSC01464',
+        'DSC05999',
+        'DSC08600',
+        'DSC09620',
+        'DSC05644',
+        'DSC01515',
+        'Half_dome',
+      ]
         .map(id => photos.find(photo => photo.id === id))
         .filter((photo): photo is Photo => Boolean(photo)),
     [],
@@ -120,7 +149,7 @@ export function PortfolioApp() {
   }, [category])
 
   const heroPhoto = heroSlides[heroIndex] ?? photos[0]!
-  const bannerPhoto = photos.find(p => p.id === '11') ?? photos[1]!
+  const bannerPhoto = photos.find(p => p.id === 'DSC05881') ?? photos[1]!
   const solidNav = page !== 'home' || scrolled
 
   function openLightbox(
@@ -391,22 +420,20 @@ export function PortfolioApp() {
                   </div>
                 </div>
 
-                <a href={heroPhoto.source} target="_blank" rel="noopener noreferrer">
-                  Sample Photo / {heroPhoto.author}
-                </a>
+                <span className="hero-location-label">{heroPhoto.location}</span>
               </div>
             </section>
 
             {/* Centered Editorial Bio Statement */}
             <section className="statement-band" id="about" aria-labelledby="bio-heading">
               <h2 className="statement-headline" id="bio-heading">
-                Aadithya Venkatanarayanan is a Vancouver-based engineer &amp; photographer,
-                focusing on landscapes, passing street scenes, and quiet visual storytelling.
+                Aadithya Venkatanarayanan is a Redmond-based engineer &amp; photographer,
+                documenting alpine alpenglow, volcanic coastlines, and blue-hour cities.
               </h2>
               <p className="statement-copy">
-                Away from building cloud and edge systems, this space is dedicated to slowing down
-                and observing—following shifting coastal light, mountain ridgelines, and the
-                fleeting geometry of everyday places.
+                Away from building cloud networking systems, this space is dedicated to chasing
+                fleeting light—from glacial peaks in the Canadian Rockies and interior Alaska to
+                Hawaiʻi’s volcanic summits and autumn nights in Old Québec.
               </p>
               <div className="statement-links">
                 <button
@@ -425,11 +452,6 @@ export function PortfolioApp() {
                   <InstagramIcon size={15} />
                   <span>@aadithyaphotography</span>
                 </a>
-              </div>
-              <div>
-                <span className="statement-sample-note">
-                  Initial preview uses credited sample photographs via Lorem Picsum &amp; Unsplash
-                </span>
               </div>
             </section>
 
@@ -481,7 +503,7 @@ export function PortfolioApp() {
                       className="filmstrip-group"
                       aria-hidden={copy === 1 ? 'true' : undefined}
                     >
-                      {photos.map((photo, idx) => (
+                      {stripPhotos.map((photo, idx) => (
                         <figure key={`${copy}-${photo.id}`} className="filmstrip-frame">
                           <div className="filmstrip-frame-code">
                             <span>{pad(idx + 1)}A</span>
@@ -494,7 +516,7 @@ export function PortfolioApp() {
                             aria-label={`View fullsize ${photo.title}`}
                             aria-haspopup="dialog"
                             onClick={e =>
-                              openLightbox(photos, photo.id, 'Selected Stills', e.currentTarget)
+                              openLightbox(stripPhotos, photo.id, 'Selected Stills', e.currentTarget)
                             }
                           >
                             <img
@@ -502,6 +524,11 @@ export function PortfolioApp() {
                               alt={photo.alt}
                               width={photo.width}
                               height={photo.height}
+                              style={
+                                photo.objectPosition
+                                  ? { objectPosition: photo.objectPosition }
+                                  : undefined
+                              }
                               loading="eager"
                             />
                             <span className="still-hover-label" aria-hidden="true">
@@ -511,14 +538,7 @@ export function PortfolioApp() {
                           </button>
                           <figcaption className="filmstrip-caption">
                             <span>{photo.title}</span>
-                            <a
-                              href={photo.source}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              tabIndex={copy === 1 ? -1 : 0}
-                            >
-                              Sample / {photo.author}
-                            </a>
+                            <span className="filmstrip-location">{photo.location}</span>
                           </figcaption>
                         </figure>
                       ))}
@@ -541,8 +561,8 @@ export function PortfolioApp() {
               />
               <div className="panoramic-scrim" aria-hidden="true" />
               <div className="panoramic-content">
-                <p className="story-banner-kicker">Visual Essays · 03 Curated Series</p>
-                <h2 className="story-banner-title">Where The World Slows</h2>
+                <p className="story-banner-kicker">Visual Essays · 04 Curated Series</p>
+                <h2 className="story-banner-title">Fire, Sky &amp; Sea</h2>
                 <button
                   type="button"
                   className="ghost-cta"
@@ -551,14 +571,7 @@ export function PortfolioApp() {
                   Explore Stories
                 </button>
               </div>
-              <a
-                className="panoramic-credit"
-                href={bannerPhoto.source}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Sample Photo / {bannerPhoto.author}
-              </a>
+              <span className="panoramic-credit">{bannerPhoto.location}</span>
             </section>
           </>
         )}
@@ -579,9 +592,10 @@ export function PortfolioApp() {
               {(
                 [
                   ['all', `All (${pad(photos.length)})`],
-                  ['landscape', categoryLabels.landscape],
-                  ['street', categoryLabels.street],
-                  ['details', categoryLabels.details],
+                  ['rockies-alaska', categoryLabels['rockies-alaska']],
+                  ['west-parks', categoryLabels['west-parks']],
+                  ['hawaii', categoryLabels.hawaii],
+                  ['eastern-canada', categoryLabels['eastern-canada']],
                 ] as const
               ).map(([catKey, label]) => (
                 <button
@@ -628,14 +642,7 @@ export function PortfolioApp() {
                   </button>
                   <figcaption className="still-caption">
                     <span className="still-caption-title">{photo.title}</span>
-                    <a
-                      className="still-caption-credit"
-                      href={photo.source}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Sample / {photo.author}
-                    </a>
+                    <span className="still-caption-credit">{photo.location}</span>
                   </figcaption>
                 </figure>
               ))}
@@ -704,17 +711,6 @@ export function PortfolioApp() {
           <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
             Instagram (@aadithyaphotography)
           </a>
-          <span className="footer-sep">|</span>
-          <span>
-            Sample photography via{' '}
-            <a href="https://picsum.photos/" target="_blank" rel="noopener noreferrer">
-              Lorem Picsum
-            </a>{' '}
-            &amp;{' '}
-            <a href="https://unsplash.com/" target="_blank" rel="noopener noreferrer">
-              Unsplash
-            </a>
-          </span>
           <span className="footer-sep">|</span>
           <a href="mailto:aadithyavenkat@gmail.com">Contact</a>
         </div>

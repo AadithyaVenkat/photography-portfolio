@@ -666,6 +666,16 @@ a:focus-visible {
   text-overflow: ellipsis;
 }
 
+.filmstrip-caption .filmstrip-location {
+  font-family: var(--body);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: #aebcb3;
+  flex-shrink: 0;
+}
+
 .filmstrip-caption a {
   font-size: 10px;
   color: #aebcb3;
@@ -855,8 +865,6 @@ a:focus-visible {
 .still-caption-credit {
   font-size: 11px;
   color: var(--muted);
-  text-decoration: underline;
-  text-underline-offset: 3px;
   white-space: nowrap;
 }
 
