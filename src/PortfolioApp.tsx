@@ -78,11 +78,11 @@ export function PortfolioApp() {
       [
         'DSC07252',
         'FireFall_Yosemite',
-        'DSC09335',
+        'DSC09829',
+        'DSC09971',
+        'DSC09888-2',
         'DSC05891',
-        'DSC01514',
         'DSC01848',
-        'DSC08456',
       ]
         .map(id => photos.find(photo => photo.id === id))
         .filter((photo): photo is Photo => Boolean(photo)),
@@ -93,17 +93,17 @@ export function PortfolioApp() {
     () =>
       [
         'DSC00736',
+        'DSC09335',
+        'DSC00234',
         'Mirror_Lake',
         'DSC08598',
         'DSC05707',
+        'DSC06246',
+        'DSC01514',
         'DSC09117',
-        'DSC01464',
+        'DSC00272',
         'DSC05999',
-        'DSC08600',
-        'DSC09620',
-        'DSC05644',
-        'DSC01515',
-        'Half_dome',
+        'DSC08456',
       ]
         .map(id => photos.find(photo => photo.id === id))
         .filter((photo): photo is Photo => Boolean(photo)),
