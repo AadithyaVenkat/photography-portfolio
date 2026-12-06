@@ -667,7 +667,7 @@ export function PortfolioApp() {
               />
               <div className="panoramic-scrim" aria-hidden="true" />
               <div className="panoramic-content">
-                <p className="story-banner-kicker">Visual Essays · 04 Curated Series</p>
+                <p className="story-banner-kicker">Visual Essays · 05 Curated Series</p>
                 <h2 className="story-banner-title">Fire, Sky &amp; Sea</h2>
                 <button
                   type="button"
@@ -698,7 +698,8 @@ export function PortfolioApp() {
               {(
                 [
                   ['all', `All (${pad(photos.length)})`],
-                  ['rockies-alaska', categoryLabels['rockies-alaska']],
+                  ['alpine', categoryLabels.alpine],
+                  ['pnw', categoryLabels.pnw],
                   ['west-parks', categoryLabels['west-parks']],
                   ['hawaii', categoryLabels.hawaii],
                   ['eastern-canada', categoryLabels['eastern-canada']],

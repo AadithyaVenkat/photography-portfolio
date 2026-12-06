@@ -445,9 +445,9 @@ a:focus-visible {
 .about-portrait-frame img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
-  object-position: 68% 22%;
+  object-position: center 42%;
   outline: 1px solid oklch(0 0 0 / 0.1);
   outline-offset: -1px;
 }
