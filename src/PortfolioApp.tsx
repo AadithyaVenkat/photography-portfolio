@@ -93,17 +93,17 @@ export function PortfolioApp() {
     () =>
       [
         'DSC00736',
+        'DSC09507',
+        'DSC05836',
         'DSC01739',
         'DSC09971',
-        'DSC09335',
+        'DSC05612',
         'DSC00234',
         'Mirror_Lake',
         'DSC08598',
         'DSC05707',
         'DSC06246',
         'IMG_6047',
-        'DSC01848',
-        'DSC01727',
       ]
         .map(id => photos.find(photo => photo.id === id))
         .filter((photo): photo is Photo => Boolean(photo)),
