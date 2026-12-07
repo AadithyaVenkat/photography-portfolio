@@ -428,10 +428,14 @@ a:focus-visible {
    ========================================================================== */
 .about-poster {
   position: relative;
-  min-height: 78svh;
-  margin: 48px 3% 76px;
+  width: calc(100% - 6%);
+  max-width: 1360px;
+  aspect-ratio: 3 / 2;
+  max-height: 82svh;
+  min-height: 520px;
+  margin: 56px auto 80px;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: flex-end;
   overflow: hidden;
   background: #141c18;
@@ -444,7 +448,7 @@ a:focus-visible {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 32% 44%;
+  object-position: center 62%;
   display: block;
 }
 
@@ -454,12 +458,12 @@ a:focus-visible {
   background:
     linear-gradient(
       90deg,
-      rgba(14, 20, 17, 0.1) 0%,
-      rgba(14, 20, 17, 0.28) 42%,
-      rgba(14, 20, 17, 0.78) 72%,
-      rgba(14, 20, 17, 0.88) 100%
+      rgba(14, 20, 17, 0) 0%,
+      rgba(14, 20, 17, 0.08) 44%,
+      rgba(14, 20, 17, 0.72) 72%,
+      rgba(14, 20, 17, 0.86) 100%
     ),
-    linear-gradient(180deg, rgba(14, 20, 17, 0.14) 0%, rgba(14, 20, 17, 0.36) 100%);
+    linear-gradient(180deg, rgba(14, 20, 17, 0) 0%, rgba(14, 20, 17, 0.12) 60%, rgba(14, 20, 17, 0.45) 100%);
   pointer-events: none;
 }
 
@@ -467,15 +471,13 @@ a:focus-visible {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 1440px;
-  margin-inline: auto;
-  padding: 72px 5.5%;
+  padding: 56px 5% 56px;
   display: flex;
   justify-content: flex-end;
 }
 
 .about-poster-copy {
-  max-width: 520px;
+  max-width: 470px;
   text-align: left;
 }
 
@@ -1316,25 +1318,38 @@ a:focus-visible {
    ========================================================================== */
 @media (max-width: 860px) {
   .about-poster {
+    width: 100%;
+    aspect-ratio: auto;
+    max-height: none;
+    min-height: 0;
     margin: 32px 0 64px;
-    min-height: 640px;
-    align-items: flex-end;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
   }
   .about-poster-bg {
-    object-position: 38% 35%;
+    position: relative;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-position: center center;
   }
   .about-poster-scrim {
-    background: linear-gradient(
-      180deg,
-      rgba(14, 20, 17, 0.12) 0%,
-      rgba(14, 20, 17, 0.38) 42%,
-      rgba(14, 20, 17, 0.88) 76%,
-      rgba(14, 20, 17, 0.94) 100%
-    );
+    display: none;
   }
   .about-poster-inner {
-    padding: 180px 6% 56px;
+    padding: 32px 6% 40px;
     justify-content: flex-start;
+    background: #141c18;
+  }
+  .about-poster-copy {
+    max-width: none;
+  }
+  .about-poster-location {
+    position: static;
+    padding: 0 6% 24px;
+    display: block;
+    color: rgba(255, 255, 255, 0.65);
   }
   .site-nav {
     flex-wrap: wrap;
