@@ -142,7 +142,7 @@ export function PortfolioApp() {
       const target = event.target as HTMLElement | null
       if (
         target?.closest(
-          'img, .hero-banner, .about-portrait-frame, .filmstrip-img-btn, .still-image-btn, .story-banner, .home-panoramic-banner, .lightbox-image-wrap',
+          'img, .hero-banner, .about-poster, .filmstrip-img-btn, .still-image-btn, .story-banner, .home-panoramic-banner, .lightbox-image-wrap',
         )
       ) {
         event.preventDefault()
@@ -500,50 +500,57 @@ export function PortfolioApp() {
               </div>
             </section>
 
-            {/* About Me Band with Portrait */}
-            <section className="about-band" id="about" aria-labelledby="bio-heading">
-              <div className="about-portrait-frame">
-                <img
-                  src={`${import.meta.env.BASE_URL}${aboutPortrait.image}`}
-                  alt={aboutPortrait.alt}
-                  width={aboutPortrait.width}
-                  height={aboutPortrait.height}
-                  draggable={false}
-                  loading="lazy"
-                />
-                <span className="about-portrait-caption">{aboutPortrait.location}</span>
-              </div>
+            {/* Full-Bleed Poster-Style About Me Section */}
+            <section className="about-poster" id="about" aria-labelledby="bio-heading">
+              <img
+                className="about-poster-bg"
+                src={`${import.meta.env.BASE_URL}${aboutPortrait.image}`}
+                alt={aboutPortrait.alt}
+                width={aboutPortrait.width}
+                height={aboutPortrait.height}
+                draggable={false}
+                loading="lazy"
+              />
+              <div className="about-poster-scrim" aria-hidden="true" />
 
-              <div className="about-copy-col">
-                <p className="section-kicker">About Me</p>
-                <h2 className="statement-headline" id="bio-heading">
-                  Aadithya Venkatanarayanan is a Redmond-based engineer &amp; photographer,
-                  documenting alpine alpenglow, volcanic coastlines, and blue-hour cities.
-                </h2>
-                <p className="statement-copy">
-                  Away from building cloud networking systems, this space is dedicated to chasing
-                  fleeting light—from glacial peaks in the Cascades, Rockies, and interior Alaska to
-                  Hawaiʻi’s volcanic summits, desert canyons, and twilight cities around the world.
-                </p>
-                <div className="statement-links">
-                  <button
-                    type="button"
-                    className="ghost-cta dark"
-                    onClick={() => navigateTo('gallery')}
-                  >
-                    Explore Gallery
-                  </button>
-                  <a
-                    className="ghost-cta dark"
-                    href={INSTAGRAM_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <InstagramIcon size={15} />
-                    <span>@aadithyaphotography</span>
-                  </a>
+              <div className="about-poster-inner">
+                <div className="about-poster-copy">
+                  <p className="about-poster-kicker">About Me · Behind The Lens</p>
+                  <h2 className="about-poster-title" id="bio-heading">
+                    Aadithya Venkatanarayanan
+                  </h2>
+                  <p className="about-poster-lead">
+                    Redmond-based engineer &amp; photographer chasing alpine alpenglow, volcanic
+                    coastlines, and blue-hour cities.
+                  </p>
+                  <p className="about-poster-text">
+                    Away from building cloud networking systems, this space is dedicated to chasing
+                    fleeting light—from glacial peaks in the Cascades, Rockies, and interior Alaska
+                    to Hawaiʻi’s volcanic summits, desert canyons, and twilight cities around the
+                    world.
+                  </p>
+                  <div className="about-poster-actions">
+                    <button
+                      type="button"
+                      className="ghost-cta"
+                      onClick={() => navigateTo('gallery')}
+                    >
+                      Explore Gallery
+                    </button>
+                    <a
+                      className="ghost-cta"
+                      href={INSTAGRAM_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <InstagramIcon size={15} />
+                      <span>@aadithyaphotography</span>
+                    </a>
+                  </div>
                 </div>
               </div>
+
+              <span className="about-poster-location">{aboutPortrait.location}</span>
             </section>
 
             {/* Moving Horizontal Film Strip on Home */}
