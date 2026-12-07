@@ -493,14 +493,29 @@ a:focus-visible {
 
 .about-poster-title {
   font-family: var(--display);
-  font-size: clamp(26px, 3.4vw, 44px);
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  line-height: 1.14;
   margin: 0 0 18px;
   color: #ffffff;
   text-shadow: 0 3px 20px rgba(0, 0, 0, 0.3);
+}
+
+.about-first-name {
+  display: block;
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.about-last-name {
+  display: block;
+  margin-top: 4px;
+  font-size: clamp(14px, 1.8vw, 22px);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.25;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .about-poster-lead {

@@ -517,7 +517,8 @@ export function PortfolioApp() {
                 <div className="about-poster-copy">
                   <p className="about-poster-kicker">About Me · Behind The Lens</p>
                   <h2 className="about-poster-title" id="bio-heading">
-                    Aadithya Venkatanarayanan
+                    <span className="about-first-name">Aadithya</span>
+                    <span className="about-last-name">Venkatanarayanan</span>
                   </h2>
                   <p className="about-poster-lead">
                     Redmond-based engineer &amp; photographer chasing alpine alpenglow, volcanic
