@@ -1764,3 +1764,15 @@ export function imageSource(photo: Photo): string {
     ? photo.image
     : `${import.meta.env.BASE_URL}${photo.image.replace(/^\//, '')}`
 }
+
+export function localImageSrcSet(imagePath: string, fullWidth: number): string | undefined {
+  if (/^https?:\/\//.test(imagePath)) return undefined
+  const clean = imagePath.replace(/^\//, '')
+  if (!clean.startsWith('images/')) return undefined
+  const rel = clean.slice('images/'.length)
+  return `${import.meta.env.BASE_URL}images-900/${rel} 900w, ${import.meta.env.BASE_URL}${clean} ${fullWidth}w`
+}
+
+export function imageSrcSet(photo: Photo): string | undefined {
+  return localImageSrcSet(photo.image, photo.width)
+}

@@ -229,6 +229,7 @@ a:focus-visible {
   background: #1a1917;
   overflow: hidden;
   padding: 120px 6% 80px;
+  touch-action: pan-y;
 }
 
 .hero-bg-image {
@@ -1155,7 +1156,11 @@ a:focus-visible {
   color: var(--dark-ink);
   display: flex;
   flex-direction: column;
-  padding: 20px 3.5% 24px;
+  padding:
+    max(20px, env(safe-area-inset-top))
+    max(3.5%, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom))
+    max(3.5%, env(safe-area-inset-left));
   overscroll-behavior: contain;
 }
 
@@ -1188,6 +1193,7 @@ a:focus-visible {
 }
 
 .lightbox-stage {
+  position: relative;
   flex: 1;
   min-height: 0;
   display: grid;
@@ -1195,6 +1201,7 @@ a:focus-visible {
   gap: 20px;
   align-items: center;
   padding: 16px 0;
+  touch-action: none;
 }
 
 .lightbox-image-wrap {
@@ -1379,10 +1386,15 @@ a:focus-visible {
     gap: 16px;
     flex-wrap: wrap;
   }
-  .nav-links a {
+  .nav-links a,
+  .nav-btn {
     font-size: 10px;
     letter-spacing: 0.14em;
     min-height: 36px;
+  }
+  .nav-links a::after,
+  .nav-btn::after {
+    bottom: 6px;
   }
   .stills-grid {
     columns: 2 220px;
@@ -1426,8 +1438,33 @@ a:focus-visible {
   .stills-section {
     padding: 16px 4% 64px;
   }
+  .stills-filter-row {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 18px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+  }
+  .stills-filter-row::-webkit-scrollbar {
+    display: none;
+  }
+  .filter-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    letter-spacing: 0.14em;
+  }
   .stills-grid {
     columns: 1;
+  }
+  .still-caption {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+  .still-caption-credit {
+    white-space: normal;
   }
   .story-banner {
     min-height: 420px;
@@ -1439,11 +1476,24 @@ a:focus-visible {
     overflow-wrap: anywhere;
   }
   .lightbox-stage {
-    grid-template-columns: 40px minmax(0, 1fr) 40px;
-    gap: 8px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 12px 0;
   }
-  .lightbox-icon-btn {
-    min-width: 40px;
-    min-height: 40px;
+  .lightbox-nav-prev,
+  .lightbox-nav-next {
+    position: absolute;
+    bottom: 16px;
+    z-index: 4;
+    min-width: 44px;
+    min-height: 44px;
+    background: rgba(14, 14, 13, 0.56);
+    border-color: rgba(255, 255, 255, 0.32);
+  }
+  .lightbox-nav-prev {
+    left: 4px;
+  }
+  .lightbox-nav-next {
+    right: 4px;
   }
 }

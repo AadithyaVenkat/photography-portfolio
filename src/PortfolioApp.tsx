@@ -5,7 +5,9 @@ import {
   aboutPortrait,
   categoryLabels,
   imageSource,
+  imageSrcSet,
   journalStories,
+  localImageSrcSet,
   photos,
   type Category,
   type JournalStory,
@@ -72,6 +74,8 @@ export function PortfolioApp() {
   const stripViewportRef = useRef<HTMLDivElement | null>(null)
   const stripTouchPausedRef = useRef(false)
   const stripResumeTimerRef = useRef<number | null>(null)
+  const heroTouchRef = useRef<{ x: number; y: number } | null>(null)
+  const lightboxTouchRef = useRef<{ x: number; y: number } | null>(null)
 
   const SLIDE_DURATION_MS = 4000
 
@@ -352,15 +356,37 @@ export function PortfolioApp() {
               id="home"
               aria-roledescription="carousel"
               aria-label="Featured photography showcase"
+              onTouchStart={e => {
+                const t = e.touches[0]
+                if (t) heroTouchRef.current = { x: t.clientX, y: t.clientY }
+              }}
+              onTouchEnd={e => {
+                const start = heroTouchRef.current
+                heroTouchRef.current = null
+                const t = e.changedTouches[0]
+                if (!start || !t) return
+                const dx = t.clientX - start.x
+                const dy = t.clientY - start.y
+                if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+                  setHeroIndex(prev =>
+                    dx < 0
+                      ? (prev + 1) % heroSlides.length
+                      : (prev - 1 + heroSlides.length) % heroSlides.length,
+                  )
+                }
+              }}
             >
               <AnimatePresence initial={false} mode="sync">
                 <motion.img
                   key={heroPhoto.id}
                   className="hero-bg-image"
                   src={imageSource(heroPhoto)}
+                  srcSet={imageSrcSet(heroPhoto)}
+                  sizes="100vw"
                   alt={heroPhoto.alt}
                   width={heroPhoto.width}
                   height={heroPhoto.height}
+                  decoding="async"
                   fetchPriority={heroIndex === 0 ? 'high' : 'auto'}
                   initial={
                     prefersReducedMotion
@@ -505,10 +531,13 @@ export function PortfolioApp() {
               <img
                 className="about-poster-bg"
                 src={`${import.meta.env.BASE_URL}${aboutPortrait.image}`}
+                srcSet={localImageSrcSet(aboutPortrait.image, aboutPortrait.width)}
+                sizes="(max-width: 860px) 100vw, 1360px"
                 alt={aboutPortrait.alt}
                 width={aboutPortrait.width}
                 height={aboutPortrait.height}
                 draggable={false}
+                decoding="async"
                 loading="lazy"
               />
               <div className="about-poster-scrim" aria-hidden="true" />
@@ -633,16 +662,19 @@ export function PortfolioApp() {
                             >
                               <img
                                 src={imageSource(photo)}
+                                srcSet={imageSrcSet(photo)}
+                                sizes="(max-width: 600px) 268px, 360px"
                                 alt={photo.alt}
                                 width={photo.width}
                                 height={photo.height}
                                 draggable={false}
+                                decoding="async"
                                 style={
                                   photo.objectPosition
                                     ? { objectPosition: photo.objectPosition }
                                     : undefined
                                 }
-                                loading="eager"
+                                loading="lazy"
                               />
                               <span className="still-hover-label" aria-hidden="true">
                                 <span className="still-hover-title">{photo.title}</span>
@@ -668,9 +700,12 @@ export function PortfolioApp() {
               <img
                 className="story-banner-img"
                 src={imageSource(bannerPhoto)}
+                srcSet={imageSrcSet(bannerPhoto)}
+                sizes="100vw"
                 alt={bannerPhoto.alt}
                 width={bannerPhoto.width}
                 height={bannerPhoto.height}
+                decoding="async"
                 loading="lazy"
               />
               <div className="panoramic-scrim" aria-hidden="true" />
@@ -745,9 +780,12 @@ export function PortfolioApp() {
                   >
                     <img
                       src={imageSource(photo)}
+                      srcSet={imageSrcSet(photo)}
+                      sizes="(max-width: 600px) 100vw, (max-width: 860px) 50vw, 33vw"
                       alt={photo.alt}
                       width={photo.width}
                       height={photo.height}
+                      decoding="async"
                       loading={index < 3 ? 'eager' : 'lazy'}
                     />
                     <span className="still-hover-label" aria-hidden="true">
@@ -790,9 +828,12 @@ export function PortfolioApp() {
                     <img
                       className="story-banner-img"
                       src={imageSource(lead)}
+                      srcSet={imageSrcSet(lead)}
+                      sizes="100vw"
                       alt={lead.alt}
                       width={lead.width}
                       height={lead.height}
+                      decoding="async"
                       loading="lazy"
                     />
                     <div className="story-banner-scrim" aria-hidden="true" />
@@ -862,10 +903,34 @@ export function PortfolioApp() {
               </button>
             </div>
 
-            <div className="lightbox-stage">
+            <div
+              className="lightbox-stage"
+              onTouchStart={e => {
+                const t = e.touches[0]
+                if (t) lightboxTouchRef.current = { x: t.clientX, y: t.clientY }
+              }}
+              onTouchEnd={e => {
+                const start = lightboxTouchRef.current
+                lightboxTouchRef.current = null
+                const t = e.changedTouches[0]
+                if (!start || !t) return
+                const dx = t.clientX - start.x
+                const dy = t.clientY - start.y
+                if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+                  const nextIdx =
+                    dx < 0
+                      ? (activeIndex + 1) % lightbox.sequence.length
+                      : (activeIndex - 1 + lightbox.sequence.length) % lightbox.sequence.length
+                  const nextPhoto = lightbox.sequence[nextIdx]
+                  if (nextPhoto) setLightbox(prev => (prev ? { ...prev, photoId: nextPhoto.id } : null))
+                } else if (dy > 72 && dy > Math.abs(dx) * 1.5) {
+                  closeLightbox()
+                }
+              }}
+            >
               <button
                 type="button"
-                className="lightbox-icon-btn"
+                className="lightbox-icon-btn lightbox-nav-prev"
                 id="viewer-previous"
                 aria-label="Previous photo"
                 onClick={() => {
@@ -882,9 +947,12 @@ export function PortfolioApp() {
                 <img
                   id="viewer-image"
                   src={imageSource(activePhoto)}
+                  srcSet={imageSrcSet(activePhoto)}
+                  sizes="100vw"
                   alt={activePhoto.alt}
                   width={activePhoto.width}
                   height={activePhoto.height}
+                  decoding="async"
                   draggable={false}
                 />
                 <div className="photo-guard" aria-hidden="true" />
@@ -892,7 +960,7 @@ export function PortfolioApp() {
 
               <button
                 type="button"
-                className="lightbox-icon-btn"
+                className="lightbox-icon-btn lightbox-nav-next"
                 id="viewer-next"
                 aria-label="Next photo"
                 onClick={() => {
