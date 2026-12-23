@@ -546,7 +546,12 @@ export function PortfolioApp() {
             </section>
 
             {/* Full-Bleed Poster-Style About Me Section */}
-            <section className="about-poster" id="about" aria-labelledby="bio-heading">
+            <section
+              className="about-poster"
+              id="about-me"
+              aria-labelledby="bio-heading"
+              tabIndex={-1}
+            >
               <img
                 className="about-poster-bg"
                 src={`${import.meta.env.BASE_URL}${aboutPortrait.image}`}
@@ -568,15 +573,24 @@ export function PortfolioApp() {
                     <span className="about-first-name">Aadithya</span>
                     <span className="about-last-name">Venkatanarayanan</span>
                   </h2>
-                  <p className="about-poster-lead">
-                    PNW-based engineer &amp; photographer chasing alpine alpenglow,
-                    volcanic coastlines, and blue-hour cities.
-                  </p>
-                  <p className="about-poster-text">
-                    This portfolio follows fleeting light from glacial peaks in the Cascades,
-                    Rockies, and interior Alaska to Hawaiʻi’s volcanic summits, desert canyons,
-                    and twilight cities around the world.
-                  </p>
+                  <div className="about-poster-bio">
+                    <p>
+                      I’m Aadithya, a PNW-based engineer and photographer.
+                    </p>
+                    <p>
+                      Photography gives me a reason to slow down and follow the light. I’m drawn to
+                      mountain landscapes in particular: first light on the Rockies, fall color in
+                      the Cascades, glacial valleys in Alaska, and weather moving across volcanic
+                      peaks. I also love the quieter details—water, forests, reflections, and the
+                      changing colors of a trail through the seasons.
+                    </p>
+                    <p>
+                      This collection follows those moments from the Canadian Rockies and Hawaiʻi
+                      to desert parks and city streets. Whether I’m waiting for sunrise in the
+                      mountains or walking a waterfront at blue hour, I hope each photograph
+                      brings back a little of what it felt like to be there.
+                    </p>
+                  </div>
                   <div className="about-poster-actions">
                     <button
                       type="button"
@@ -599,40 +613,6 @@ export function PortfolioApp() {
               </div>
 
               <span className="about-poster-location">{aboutPortrait.location}</span>
-            </section>
-
-            <section
-              className="about-detail-section"
-              id="about-me"
-              aria-labelledby="about-detail-heading"
-              tabIndex={-1}
-            >
-              <div className="about-detail-layout">
-                <div className="about-detail-heading">
-                  <p className="section-kicker">Behind the lens</p>
-                  <h2 className="section-title" id="about-detail-heading">
-                    A little more about me
-                  </h2>
-                </div>
-                <div className="about-detail-copy">
-                  <p>
-                    I’m Aadithya, a PNW-based engineer and photographer.
-                  </p>
-                  <p>
-                    Photography gives me a reason to slow down and follow the light. I’m drawn to
-                    mountain landscapes in particular: first light on the Rockies, fall color in
-                    the Cascades, glacial valleys in Alaska, and weather moving across volcanic
-                    peaks. I also love the quieter details—water, forests, reflections, and the
-                    changing colors of a trail through the seasons.
-                  </p>
-                  <p>
-                    This collection follows those moments from the Canadian Rockies and Hawaiʻi to
-                    desert parks and city streets. Whether I’m waiting for sunrise in the mountains
-                    or walking a waterfront at blue hour, I hope each photograph brings back a
-                    little of what it felt like to be there.
-                  </p>
-                </div>
-              </div>
             </section>
 
             <section className="gear-section" id="gear" aria-labelledby="gear-heading" tabIndex={-1}>
@@ -922,15 +902,19 @@ export function PortfolioApp() {
             STORIES PAGE (Full-Bleed Visual Essays)
             ================================================================== */}
         {page === 'stories' && (
-          <section className="stories-section page-offset" id="stories" aria-labelledby="stories-heading">
+          <section
+            className="stories-section page-offset"
+            id="stories"
+            aria-labelledby="stories-heading"
+          >
             <div className="stories-intro">
               <p className="section-kicker">Visual Essays</p>
               <h1 className="section-title" id="stories-heading">
                 Featured Stories
               </h1>
               <p>
-                Three curated image sequences exploring distance, urban transit, and close-focus
-                natural textures.
+                Photographic essays about places, changing light, and the details that make a
+                moment worth remembering.
               </p>
             </div>
 
@@ -939,33 +923,41 @@ export function PortfolioApp() {
                 const seq = getStoryPhotos(story)
                 const lead = seq[0] ?? photos[0]!
                 return (
-                  <article key={story.id} className="story-banner">
-                    <img
-                      className="story-banner-img"
-                      src={imageSource(lead)}
-                      srcSet={imageSrcSet(lead)}
-                      sizes="100vw"
-                      alt={lead.alt}
-                      width={lead.width}
-                      height={lead.height}
-                      decoding="async"
-                      loading="lazy"
-                    />
-                    <div className="story-banner-scrim" aria-hidden="true" />
-                    <div className="story-banner-content">
-                      <p className="story-banner-kicker">
-                        Series {pad(idx + 1)} · {categoryLabels[story.category]} · {pad(seq.length)}{' '}
-                        Frames
-                      </p>
-                      <h2 className="story-banner-title">{story.title}</h2>
-                      <p className="story-banner-excerpt">{story.introduction}</p>
-                      <button
-                        type="button"
-                        className="ghost-cta"
-                        onClick={e => openLightbox(seq, lead.id, story.title, e.currentTarget)}
-                      >
-                        View Series
-                      </button>
+                  <article key={story.id} className="story-essay">
+                    <div className="story-banner">
+                      <img
+                        className="story-banner-img"
+                        src={imageSource(lead)}
+                        srcSet={imageSrcSet(lead)}
+                        sizes="100vw"
+                        alt={lead.alt}
+                        width={lead.width}
+                        height={lead.height}
+                        decoding="async"
+                        loading="lazy"
+                      />
+                      <div className="story-banner-scrim" aria-hidden="true" />
+                      <div className="story-banner-content">
+                        <p className="story-banner-kicker">
+                          Series {pad(idx + 1)} · {categoryLabels[story.category]} ·{' '}
+                          {pad(seq.length)} Frames
+                        </p>
+                        <h2 className="story-banner-title">{story.title}</h2>
+                        <p className="story-banner-subtitle">{story.subtitle}</p>
+                        <p className="story-banner-excerpt">{story.introduction}</p>
+                        <button
+                          type="button"
+                          className="ghost-cta"
+                          onClick={e => openLightbox(seq, lead.id, story.title, e.currentTarget)}
+                        >
+                          View Series
+                        </button>
+                      </div>
+                    </div>
+                    <div className="story-essay-copy">
+                      <p className="story-essay-passage">{story.passage}</p>
+                      <p className="story-essay-closing">{story.closing}</p>
+                      <p className="story-essay-note">{story.curatorialNote}</p>
                     </div>
                   </article>
                 )

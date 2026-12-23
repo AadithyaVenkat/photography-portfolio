@@ -58,13 +58,13 @@ export const journalStories: JournalStory[] = [
     category: 'alpine',
     kicker: 'Series I · Canadian Rockies & Interior Alaska',
     title: 'Alpenglow, Larches & Tundra',
-    subtitle: 'Glacial reflections at dawn, golden larch valleys in early snow, and northern wilderness.',
+    subtitle: 'Still lakes, golden larches, and the first light finding its way to the high peaks.',
     introduction:
-      'In the Canadian Rockies and interior Alaska, autumn arrives fast—gilding subalpine larches and boreal valleys just as fresh snow settles across the high summits.',
+      'I keep coming back to the mountains for the quiet before sunrise: the lake still enough to hold a reflection, the trail just beginning to brighten, and the peaks catching the day before the valleys do. In autumn, that quiet turns gold as larches light up beneath the first dusting of snow.',
     passage:
-      'From sunrise alpenglow mirroring across Moraine Lake and Lake Louise to Peyto Lake and backcountry ridges in Alaska, scale is felt most clearly in crisp mountain air.',
-    closing: 'Where glacial water, golden larches, and high-latitude stone meet.',
-    curatorialNote: 'Twenty-three frames across Banff, Jasper, East BC, and interior Alaska.',
+      'These frames move between familiar blue glacial lakes in Banff and the wide, spare ridgelines of interior Alaska. Each place has its own scale, but I find myself looking for the same things: a little color on the summits, a bend in the trail, and a reason to stay a few minutes longer.',
+    closing: 'The kind of morning that makes the early start feel like a gift.',
+    curatorialNote: 'Twenty-three photographs from Banff, Jasper, East BC, and interior Alaska.',
     photoIds: [
       'DSC07252',
       'DSC09335',
@@ -97,13 +97,13 @@ export const journalStories: JournalStory[] = [
     category: 'pnw',
     kicker: 'Series II · Washington Cascades, Seattle & British Columbia',
     title: 'Cascades, Blossoms & Coast',
-    subtitle: 'Bluebird snow at Mount Shuksan, Mount Baker summit views, winter mist at Joffre, and spring in Seattle.',
+    subtitle: 'A home-region portrait in alpine snow, misty lakes, coastal dusk, and spring blossoms.',
     introduction:
-      'Across Washington and coastal British Columbia, every season brings a distinct mood—high-altitude glaciers at Mount Baker, winter powder at Shuksan, pastel dusk over Stanley Park, and fleeting Yoshino blossoms in Seattle.',
+      'The Pacific Northwest keeps reminding me that there is no single version of this place. One trip means snow and blue sky around Mount Baker; another means mist settling over Joffre Lakes, a pink evening along the Vancouver seawall, or cherry blossoms opening in Seattle for just a little while.',
     passage:
-      'Whether climbing above the clouds toward Shuksan and Baker or watching Lions Gate Bridge frame Mount Baker across Burrard Inlet, the Pacific Northwest rewards patience.',
-    closing: 'Volcanoes, coastal inlets, and four vivid seasons.',
-    curatorialNote: 'Fifteen frames across North Cascades, Mount Baker, Seattle, Joffre Lakes, and Vancouver.',
+      'I love how quickly the scenery changes here. A mountain can fill the whole horizon, then the next evening the story is in the clouds over the water or the last petals against old brick. These photographs are little reasons to keep exploring close to home.',
+    closing: 'A few seasons, a lot of weather, and a place I’m still learning to see.',
+    curatorialNote: 'Fifteen photographs from the North Cascades, Mount Baker, Seattle, Joffre Lakes, and Vancouver.',
     photoIds: [
       'DSC09784',
       'DSC08112',
@@ -128,13 +128,13 @@ export const journalStories: JournalStory[] = [
     category: 'west-parks',
     kicker: 'Series III · Mount Rainier, Yosemite, Glacier, Yellowstone & Southwest',
     title: 'Peaks, Canyons & Dusk',
-    subtitle: 'Mount Rainier autumn meadows, Yellowstone waterfalls, Glacier reflections, Sierra firefall, and desert badlands.',
+    subtitle: 'Volcanic summits, waterfall canyons, desert color, and the changing light between them.',
     introduction:
-      'Across Mount Rainier, Yosemite, Glacier, Yellowstone, Death Valley, Capitol Reef, and the Grand Canyon, late-day light and raw geology turn ancient earth into color and motion.',
+      'Some landscapes ask you to look up; others make you follow the water or trace the light across stone. I’ve gathered these photographs from national parks and desert country because each visit changes the way I notice scale, color, and time.',
     passage:
-      'From crimson subalpine tundra and alpenglow on Mount Rainier to blue-hour cascades plunging into the Grand Canyon of the Yellowstone and golden desert ridges, every park holds its own rhythm.',
-    closing: 'Stone, water, glaciers, and thermal earth shaped over millennia.',
-    curatorialNote: 'Twenty-five frames across Mount Rainier, Glacier, Yellowstone, Yosemite, Death Valley, Capitol Reef, and Grand Canyon.',
+      'Rainier’s autumn slopes glow beneath the glaciers; in Yellowstone, water drops into shadow; farther south, the desert keeps the sun long after it leaves the sky. I like that these places resist being reduced to a single view. The longer I stay, the more there is to notice.',
+    closing: 'A reminder to take the long way, and to give the light time.',
+    curatorialNote: 'Twenty-five photographs from Mount Rainier, Glacier, Yellowstone, Yosemite, Death Valley, Capitol Reef, and the Grand Canyon.',
     photoIds: [
       'DSC05237',
       'DSC09831-2',
@@ -169,13 +169,13 @@ export const journalStories: JournalStory[] = [
     category: 'hawaii',
     kicker: 'Series IV · Hawaiʻi & Tropical Waterfalls',
     title: 'Fire, Sky & Water',
-    subtitle: 'Volcanic calderas, summit observatories above the clouds, Pacific cliffs, and monsoon falls.',
+    subtitle: 'Open ocean, volcanic ground, high clouds, and waterfalls tucked into green.',
     introduction:
-      'From steaming basalt craters and golden light above the cloud deck on Mauna Kea to lush sea cliffs in Waipiʻo Valley and jungle cascades at Iruppu Falls in Coorg.',
+      'Hawaiʻi makes the elements feel close: the ocean below the cliffs, the wind moving through the valleys, and volcanic ground underfoot. These photographs also reach to Coorg, where monsoon water threads through the forest in a completely different kind of green.',
     passage:
-      'Whether standing above the Pacific inversion layer or beneath monsoon rainforest canopies, water and volcanic rock carry an unmistakable energy.',
-    closing: 'Raw earth shaped by lava, trade winds, and monsoon rain.',
-    curatorialNote: 'Eight frames across Hawaiʻi’s Big Island and Coorg, India.',
+      'I’m drawn to the contrast between the wide, quiet view from above the clouds and the close, restless detail of a waterfall. One asks me to take in the whole horizon; the other makes me stop and watch the same water move through the frame.',
+    closing: 'A small collection about the many ways water finds its way through a landscape.',
+    curatorialNote: 'Eight photographs from Hawaiʻi’s Big Island and Coorg, India.',
     photoIds: [
       'DSC05891',
       'DSC05881',
@@ -193,13 +193,13 @@ export const journalStories: JournalStory[] = [
     category: 'eastern-canada',
     kicker: 'Series V · Seattle, Vancouver, Austin, Toronto, Vienna, Atlanta & Québec',
     title: 'Blue Hour & City Lights',
-    subtitle: 'Seattle waterfront and neon, Gastown steam clock, snowy Vancouver rooftops, bridges, and Gothic spires.',
+    subtitle: 'Neon, old streets, waterfront reflections, and the moment a city turns to evening.',
     introduction:
-      'From dusk over Seattle’s skyline and foggy Bell Street Pier to Vancouver’s Gastown, Austin’s Pennybacker Bridge, Toronto’s harbor, Vienna, Atlanta, Old Québec, and Niagara Falls.',
+      'I like cities best in the in-between light: when shop signs begin to glow, the last color is still in the sky, and familiar streets take on a different pace. This collection follows that feeling from Seattle and Vancouver to Québec, Vienna, Toronto, Atlanta, and Austin.',
     passage:
-      'As twilight deepens over steel arches, tiled roofs, and glowing skylines, long exposures trace the pulse of movement against timeless architecture.',
-    closing: 'Historic stone, waterfront reflections, and skylines after dark.',
-    curatorialNote: 'Twenty-nine frames across Seattle, Vancouver, Austin, Toronto, Vienna, Atlanta, Old Québec, and Niagara Falls.',
+      'Some nights are all reflections and long ribbons of traffic; others are a quiet clock face, a fog-softened skyline, or warm windows along the water. I’m always looking for that balance between the city’s steady rhythm and one small moment that feels like it belongs to you.',
+    closing: 'A walk after sunset, with nowhere in particular to be.',
+    curatorialNote: 'Twenty-nine photographs from Seattle, Vancouver, Austin, Toronto, Vienna, Atlanta, Old Québec, and Niagara Falls.',
     photoIds: [
       'IMG_0004',
       'DSC00277',
@@ -231,6 +231,66 @@ export const journalStories: JournalStory[] = [
       'DSC01634',
       'DSC00736',
     ],
+    tone: 'light',
+  },
+  {
+    id: 'rainier-turns-red',
+    category: 'west-parks',
+    kicker: 'Series VI · Mount Rainier National Park',
+    title: 'When Rainier Turns Red',
+    subtitle: 'A short autumn season of crimson meadows, glacier light, and high trails.',
+    introduction:
+      'I had come to see Rainier, but it was the color at my feet that kept stopping me. Huckleberry slopes turned red and amber beneath the mountain’s immense white summit, and every bend in the trail offered a different balance of flower, forest, and ice.',
+    passage:
+      'The weather kept changing the view: clear enough to reveal the glacier one moment, softened by cloud the next. I like these frames together because they hold both sides of the walk—the scale of the mountain and the small details that made me pause along the way.',
+    closing: 'A mountain this large still leaves room for the smallest colors to matter.',
+    curatorialNote: 'Five photographs from Paradise and the Skyline Trail at Mount Rainier.',
+    photoIds: ['DSC09831-2', 'DSC09844', 'DSC00057', 'DSC00044', 'DSC09998'],
+    tone: 'light',
+  },
+  {
+    id: 'mount-baker-above-the-clouds',
+    category: 'pnw',
+    kicker: 'Series VII · Mount Baker Summit',
+    title: 'Above the Cloudline',
+    subtitle: 'Snowfields, distant ridges, and the rare perspective of looking across the peaks.',
+    introduction:
+      'High on Mount Baker, the familiar horizon opens up. Clouds drift below the ridge, the North Cascades stretch farther than I can take in at once, and even the nearby snowfield feels like a small island above the weather.',
+    passage:
+      'I wanted these photographs to feel like moving through that view: first toward the neighboring peaks, then down across the lakes and valleys, and finally back to the rough snow and rock underfoot. The summit is not one grand panorama so much as a hundred directions worth turning toward.',
+    closing: 'For a little while, the clouds are below you and the whole range is in reach.',
+    curatorialNote: 'Four photographs from the Mount Baker summit climb and nearby high camp.',
+    photoIds: ['DSC08112', 'DSC08131', 'DSC08143', 'DSC08159'],
+    tone: 'light',
+  },
+  {
+    id: 'seattle-between-hours',
+    category: 'eastern-canada',
+    kicker: 'Series VIII · Seattle, Washington',
+    title: 'Seattle Between Hours',
+    subtitle: 'The city shifting from last light to neon, seen from hills, bridges, and the water.',
+    introduction:
+      'Seattle changes character as the light fades. From Kerry Park, the skyline holds the last pink of evening; down by the waterfront, reflections take over; and in the streets, a single neon sign can become its own small landmark.',
+    passage:
+      'I like walking through a city without trying to make every frame a postcard. Sometimes I look for the full skyline; sometimes it is enough to notice the warm windows, the fog gathering around the towers, or the color spilling from a sign onto the sidewalk.',
+    closing: 'A few different ways of watching the same city settle into night.',
+    curatorialNote: 'Five photographs from Kerry Park, downtown, and the Seattle waterfront.',
+    photoIds: ['IMG_0004', 'IMG_9809', 'DSC01847-2', 'DSC00277', 'DSC00071'],
+    tone: 'night',
+  },
+  {
+    id: 'larch-season',
+    category: 'alpine',
+    kicker: 'Series IX · Larch Valley & the Canadian Rockies',
+    title: 'The Brief Gold of Larch Season',
+    subtitle: 'A few bright weeks when the alpine forest changes color before winter returns.',
+    introduction:
+      'Every autumn, the larches trade green for gold. The change feels especially vivid against the dark evergreens and the first snow on the surrounding peaks, but it never lasts long. That is part of what makes being there feel special.',
+    passage:
+      'I find myself noticing the small transitions: one golden tree at the edge of a trail, a whole slope turning, the same color reflected in cold turquoise water. These photographs follow that shift through the valley, from close stands of needles to the wider mountain view.',
+    closing: 'A little reminder that the most beautiful seasons do not wait around.',
+    curatorialNote: 'Six photographs from Larch Valley and the Banff region.',
+    photoIds: ['DSC05612', 'DSC05576', 'DSC05634', 'DSC05648', 'DSC05649', 'DSC05810'],
     tone: 'light',
   },
 ]

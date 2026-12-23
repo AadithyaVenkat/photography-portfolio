@@ -14,16 +14,35 @@ async function expectBelowHeader(page: Page, heading: Locator) {
   }).toBe(true)
 }
 
-test('opens the detailed About Me section by keyboard from the Gallery', async ({ page }) => {
+test('opens the photo-banner About Me section by keyboard from the Gallery', async ({ page }) => {
   await page.goto('/?page=gallery')
   await expect(page.getByRole('heading', { name: 'Gallery', exact: true })).toBeVisible()
 
   await primaryNav(page).getByRole('link', { name: 'About Me' }).press('Enter')
 
   await expect(page).toHaveURL(/\/#about-me$/)
-  const about = page.getByRole('region', { name: 'A little more about me' })
+  const about = page.getByRole('region', { name: 'Aadithya Venkatanarayanan' })
   await expect(about).toBeFocused()
   await expectBelowHeader(page, about.getByRole('heading'))
+  await expect(about.getByText('I’m Aadithya, a PNW-based engineer and photographer.')).toBeVisible()
+})
+
+test('shows the new visual essays with their full story copy', async ({ page }) => {
+  await page.goto('/?page=stories')
+
+  for (const title of [
+    'When Rainier Turns Red',
+    'Above the Cloudline',
+    'Seattle Between Hours',
+    'The Brief Gold of Larch Season',
+  ]) {
+    const story = page.locator('.story-essay').filter({
+      has: page.getByRole('heading', { name: title, exact: true }),
+    })
+    await expect(story).toBeVisible()
+    await expect(story.locator('.story-essay-passage')).not.toBeEmpty()
+    await expect(story.locator('.story-essay-closing')).not.toBeEmpty()
+  }
 })
 
 test.describe('narrow touch navigation', () => {
