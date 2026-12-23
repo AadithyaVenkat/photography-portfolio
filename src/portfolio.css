@@ -137,29 +137,22 @@ a:focus-visible {
 
 .brand-wordmark {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
-  font-family: var(--display);
+  align-items: center;
   padding: 0;
   border: 0;
   background: transparent;
-  text-align: left;
 }
 
-.brand-primary {
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  line-height: 1.2;
+.brand-logo {
+  display: block;
+  width: 90px;
+  height: auto;
+  filter: brightness(0) invert(1);
+  transition: filter 220ms ease-out;
 }
 
-.brand-secondary {
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  opacity: 0.8;
+.site-nav.is-scrolled .brand-logo {
+  filter: brightness(0);
 }
 
 .nav-links {
@@ -562,6 +555,105 @@ a:focus-visible {
 
 .about-poster :focus-visible {
   outline-color: #ffffff;
+}
+
+.about-detail-section {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 6% 88px;
+}
+
+.about-detail-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr);
+  gap: 56px;
+}
+
+.about-detail-heading .section-title {
+  max-width: 10ch;
+  line-height: 1.35;
+}
+
+.about-detail-copy p {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.about-detail-copy p:last-child {
+  margin-bottom: 0;
+}
+
+.gear-section {
+  padding: 72px 4.5% 84px;
+  background: var(--surface-alt);
+}
+
+.gear-header {
+  max-width: 660px;
+  margin: 0 auto 36px;
+  text-align: center;
+}
+
+.gear-header > p:last-child {
+  margin: 14px 0 0;
+  color: var(--muted);
+}
+
+.gear-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.gear-card {
+  min-width: 0;
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.gear-type {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-family: var(--display);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.gear-card h3 {
+  margin: 0 0 10px;
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.gear-card > p:not(.gear-type) {
+  min-height: 3.6em;
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.gear-card a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .statement-band {
@@ -1378,9 +1470,8 @@ a:focus-visible {
     padding: 14px 5%;
     gap: 10px 16px;
   }
-  .brand-primary {
-    font-size: 12px;
-    letter-spacing: 0.16em;
+  .brand-logo {
+    width: 82px;
   }
   .nav-links {
     gap: 16px;
@@ -1398,6 +1489,16 @@ a:focus-visible {
   }
   .stills-grid {
     columns: 2 220px;
+  }
+  .about-detail-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .about-detail-heading .section-title {
+    max-width: none;
+  }
+  .gear-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1423,9 +1524,8 @@ a:focus-visible {
     letter-spacing: 0.14em;
     overflow-wrap: anywhere;
   }
-  .brand-primary {
-    font-size: 11px;
-    letter-spacing: 0.12em;
+  .brand-logo {
+    width: 72px;
   }
   .statement-band {
     padding: 64px 6%;
@@ -1458,6 +1558,18 @@ a:focus-visible {
   }
   .stills-grid {
     columns: 1;
+  }
+  .about-detail-section {
+    padding-bottom: 64px;
+  }
+  .gear-section {
+    padding: 56px 5% 64px;
+  }
+  .gear-grid {
+    grid-template-columns: 1fr;
+  }
+  .gear-card > p:not(.gear-type) {
+    min-height: 0;
   }
   .still-caption {
     flex-wrap: wrap;

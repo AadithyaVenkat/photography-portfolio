@@ -304,8 +304,13 @@ export function PortfolioApp() {
           onClick={() => navigateTo('home')}
           aria-label="Aadithya Venkatanarayanan Photography home"
         >
-          <span className="brand-primary">Aadithya Venkatanarayanan</span>
-          <span className="brand-secondary">Photography</span>
+          <img
+            className="brand-logo"
+            src={`${import.meta.env.BASE_URL}aadithya-logo.png`}
+            alt=""
+            width={600}
+            height={472}
+          />
         </button>
 
         <nav className="nav-links" aria-label="Primary navigation">
@@ -553,8 +558,8 @@ export function PortfolioApp() {
                     <span className="about-last-name">Venkatanarayanan</span>
                   </h2>
                   <p className="about-poster-lead">
-                    Redmond-based engineer &amp; photographer chasing alpine alpenglow, volcanic
-                    coastlines, and blue-hour cities.
+                    PNW-based engineer &amp; photographer chasing alpine alpenglow,
+                    volcanic coastlines, and blue-hour cities.
                   </p>
                   <p className="about-poster-text">
                     Away from building cloud networking systems, this space is dedicated to chasing
@@ -584,6 +589,100 @@ export function PortfolioApp() {
               </div>
 
               <span className="about-poster-location">{aboutPortrait.location}</span>
+            </section>
+
+            <section className="about-detail-section" aria-labelledby="about-detail-heading">
+              <div className="about-detail-layout">
+                <div className="about-detail-heading">
+                  <p className="section-kicker">Behind the lens</p>
+                  <h2 className="section-title" id="about-detail-heading">
+                    A little more about me
+                  </h2>
+                </div>
+                <div className="about-detail-copy">
+                  <p>
+                    I’m Aadithya, a PNW-based engineer and photographer. My work in
+                    cloud networking and my photography are different pursuits, but both reward
+                    curiosity, patience, and attention to detail.
+                  </p>
+                  <p>
+                    Photography gives me a reason to slow down and follow the light. I’m drawn to
+                    mountain landscapes in particular: first light on the Rockies, fall color in
+                    the Cascades, glacial valleys in Alaska, and weather moving across volcanic
+                    peaks. I also love the quieter details—water, forests, reflections, and the
+                    changing colors of a trail through the seasons.
+                  </p>
+                  <p>
+                    This collection follows those moments from the Canadian Rockies and Hawaiʻi to
+                    desert parks and city streets. Whether I’m waiting for sunrise in the mountains
+                    or walking a waterfront at blue hour, I hope each photograph brings back a
+                    little of what it felt like to be there.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <section className="gear-section" aria-labelledby="gear-heading">
+              <div className="gear-header">
+                <p className="section-kicker">The field kit</p>
+                <h2 className="section-title" id="gear-heading">
+                  Camera &amp; lenses
+                </h2>
+                <p>
+                  A compact full-frame setup for wide landscapes, everyday walks, and distant
+                  mountain details.
+                </p>
+              </div>
+              <div className="gear-grid">
+                <article className="gear-card">
+                  <p className="gear-type">Camera · Silver</p>
+                  <h3>Sony Alpha 7C</h3>
+                  <p>24.2 MP full-frame mirrorless camera · ILCE-7C</p>
+                  <a
+                    href="https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce7c-s"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Sony product details
+                  </a>
+                </article>
+                <article className="gear-card">
+                  <p className="gear-type">Standard zoom</p>
+                  <h3>Tamron 28–75mm F/2.8 Di III</h3>
+                  <p>Constant-aperture zoom · Sony E-mount</p>
+                  <a
+                    href="https://www.tamron.com/global/consumer/lenses/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Tamron lens lineup
+                  </a>
+                </article>
+                <article className="gear-card">
+                  <p className="gear-type">Telephoto zoom</p>
+                  <h3>Tamron 70–300mm F/4.5–6.3 Di III RXD</h3>
+                  <p>Full-frame telephoto zoom · Model A047 · Sony E-mount</p>
+                  <a
+                    href="https://www.tamron.com/global/consumer/lenses/a047/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Tamron product details
+                  </a>
+                </article>
+                <article className="gear-card">
+                  <p className="gear-type">Wide-angle prime</p>
+                  <h3>Tamron 20mm F/2.8 Di III OSD M1:2</h3>
+                  <p>Wide-angle prime lens · Model F050 · Sony E-mount</p>
+                  <a
+                    href="https://www.tamron.com/global/consumer/lenses/f050/spec.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Tamron specifications
+                  </a>
+                </article>
+              </div>
             </section>
 
             {/* Moving Horizontal Film Strip on Home */}
