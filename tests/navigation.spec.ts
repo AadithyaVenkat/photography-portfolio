@@ -1,0 +1,47 @@
+import { expect, test, type Locator, type Page } from '@playwright/test'
+
+function primaryNav(page: Page) {
+  return page.getByRole('navigation', { name: 'Primary navigation' })
+}
+
+async function expectBelowHeader(page: Page, heading: Locator) {
+  await expect.poll(async () => {
+    const header = await page.getByRole('banner').boundingBox()
+    const target = await heading.boundingBox()
+    return !!header && !!target
+      && target.y >= header.y + header.height
+      && target.y + target.height <= (page.viewportSize()?.height ?? 0)
+  }).toBe(true)
+}
+
+test('opens the detailed About Me section by keyboard from the Gallery', async ({ page }) => {
+  await page.goto('/?page=gallery')
+  await expect(page.getByRole('heading', { name: 'Gallery', exact: true })).toBeVisible()
+
+  await primaryNav(page).getByRole('link', { name: 'About Me' }).press('Enter')
+
+  await expect(page).toHaveURL(/\/#about-me$/)
+  const about = page.getByRole('region', { name: 'A little more about me' })
+  await expect(about).toBeFocused()
+  await expectBelowHeader(page, about.getByRole('heading'))
+})
+
+test.describe('narrow touch navigation', () => {
+  test.use({ viewport: { width: 320, height: 800 }, hasTouch: true })
+
+  test('opens Gear below the header and restores the section on reload', async ({ page }) => {
+    await page.goto('/')
+    const link = primaryNav(page).getByRole('link', { name: 'Gear', exact: true })
+    await expect(link).toBeInViewport({ ratio: 1 })
+    await link.tap()
+
+    await expect(page).toHaveURL(/\/#gear$/)
+    const gear = page.getByRole('region', { name: 'Camera & lenses' })
+    const heading = gear.getByRole('heading', { name: 'Camera & lenses' })
+    await expectBelowHeader(page, heading)
+
+    await page.reload()
+    await expect(gear).toBeFocused()
+    await expectBelowHeader(page, heading)
+  })
+})

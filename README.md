@@ -6,7 +6,11 @@ A standalone photo journal for Aadithya Venkatanarayanan. This project is separa
 
 Use Node 24 LTS, then run `npm install` and `npm run dev`. The isolated runtime installed for this project is available at `/Users/aadit/.local/share/nodejs/node-v24.22.1-darwin-arm64/bin`; add it to your shell's PATH when using the project. `npm run build` checks TypeScript and creates the static site in `dist/`.
 
+To run the UI tests, have Google Chrome installed and run `npm test`. Playwright starts and stops the local Vite server automatically.
+
 ## Edit the journal
+
+The top navigation links to the detailed About Me and camera gear sections on the homepage (`#about-me` and `#gear`).
 
 In `src/photos.ts`, `photos` contains image metadata, captions, alternative text, and source credits. `journalStories` controls each essay's title, opening passage, interlude, closing note, color treatment, and ordered `photoIds`.
 

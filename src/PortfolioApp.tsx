@@ -143,6 +143,15 @@ export function PortfolioApp() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  useEffect(() => {
+    const { hash } = window.location
+    if (hash !== '#about-me' && hash !== '#gear') return
+
+    const section = document.getElementById(hash.slice(1))
+    section?.focus({ preventScroll: true })
+    section?.scrollIntoView({ behavior: 'instant' })
+  }, [])
+
   // Deter casual image downloads (right-click, drag-to-desktop, long-press save)
   useEffect(() => {
     const onContextMenu = (event: MouseEvent) => {
@@ -338,6 +347,8 @@ export function PortfolioApp() {
           >
             Stories
           </button>
+          <a href={page === 'home' ? '#about-me' : './#about-me'}>About Me</a>
+          <a href={page === 'home' ? '#gear' : './#gear'}>Gear</a>
           <a href="mailto:aadithyavenkat@gmail.com">Contact</a>
           <a
             className="nav-social-link"
@@ -562,10 +573,9 @@ export function PortfolioApp() {
                     volcanic coastlines, and blue-hour cities.
                   </p>
                   <p className="about-poster-text">
-                    Away from building cloud networking systems, this space is dedicated to chasing
-                    fleeting light—from glacial peaks in the Cascades, Rockies, and interior Alaska
-                    to Hawaiʻi’s volcanic summits, desert canyons, and twilight cities around the
-                    world.
+                    This portfolio follows fleeting light from glacial peaks in the Cascades,
+                    Rockies, and interior Alaska to Hawaiʻi’s volcanic summits, desert canyons,
+                    and twilight cities around the world.
                   </p>
                   <div className="about-poster-actions">
                     <button
@@ -591,7 +601,12 @@ export function PortfolioApp() {
               <span className="about-poster-location">{aboutPortrait.location}</span>
             </section>
 
-            <section className="about-detail-section" aria-labelledby="about-detail-heading">
+            <section
+              className="about-detail-section"
+              id="about-me"
+              aria-labelledby="about-detail-heading"
+              tabIndex={-1}
+            >
               <div className="about-detail-layout">
                 <div className="about-detail-heading">
                   <p className="section-kicker">Behind the lens</p>
@@ -601,9 +616,7 @@ export function PortfolioApp() {
                 </div>
                 <div className="about-detail-copy">
                   <p>
-                    I’m Aadithya, a PNW-based engineer and photographer. My work in
-                    cloud networking and my photography are different pursuits, but both reward
-                    curiosity, patience, and attention to detail.
+                    I’m Aadithya, a PNW-based engineer and photographer.
                   </p>
                   <p>
                     Photography gives me a reason to slow down and follow the light. I’m drawn to
@@ -622,7 +635,7 @@ export function PortfolioApp() {
               </div>
             </section>
 
-            <section className="gear-section" aria-labelledby="gear-heading">
+            <section className="gear-section" id="gear" aria-labelledby="gear-heading" tabIndex={-1}>
               <div className="gear-header">
                 <p className="section-kicker">The field kit</p>
                 <h2 className="section-title" id="gear-heading">
@@ -649,7 +662,7 @@ export function PortfolioApp() {
                 <article className="gear-card">
                   <p className="gear-type">Standard zoom</p>
                   <h3>Tamron 28–75mm F/2.8 Di III</h3>
-                  <p>Constant-aperture zoom · Sony E-mount</p>
+                  <p>Full-frame standard zoom · constant F/2.8 aperture</p>
                   <a
                     href="https://www.tamron.com/global/consumer/lenses/"
                     target="_blank"
@@ -661,7 +674,7 @@ export function PortfolioApp() {
                 <article className="gear-card">
                   <p className="gear-type">Telephoto zoom</p>
                   <h3>Tamron 70–300mm F/4.5–6.3 Di III RXD</h3>
-                  <p>Full-frame telephoto zoom · Model A047 · Sony E-mount</p>
+                  <p>Full-frame telephoto zoom · Model A047</p>
                   <a
                     href="https://www.tamron.com/global/consumer/lenses/a047/"
                     target="_blank"
@@ -673,7 +686,7 @@ export function PortfolioApp() {
                 <article className="gear-card">
                   <p className="gear-type">Wide-angle prime</p>
                   <h3>Tamron 20mm F/2.8 Di III OSD M1:2</h3>
-                  <p>Wide-angle prime lens · Model F050 · Sony E-mount</p>
+                  <p>Full-frame wide-angle prime · Model F050</p>
                   <a
                     href="https://www.tamron.com/global/consumer/lenses/f050/spec.html"
                     target="_blank"
