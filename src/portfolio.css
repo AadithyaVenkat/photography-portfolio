@@ -1519,16 +1519,13 @@ a:focus-visible {
     );
   }
   .about-poster-inner {
-    padding: 40px 6% 64px;
-    justify-content: flex-start;
+    padding: clamp(96px, 24vw, 140px) 6% 64px;
+    justify-content: flex-end;
   }
   .about-poster-copy {
     max-width: 480px;
     width: 88%;
     margin-left: auto;
-  }
-  .about-poster-inner {
-    justify-content: flex-end;
   }
   .about-poster-location {
     left: 6%;
