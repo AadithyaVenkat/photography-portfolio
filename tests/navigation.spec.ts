@@ -70,6 +70,7 @@ test.describe('narrow touch navigation', () => {
       'Last Light on Okanagan Lake',
       'Celebration of Light Over English Bay',
       'Alpenglow Across the Water',
+      'A Thread of Gold',
     ]) {
       const cover = covers.getByRole('button', { name: new RegExp(title) })
       await expect(cover).toBeInViewport({ ratio: 1 })
@@ -77,6 +78,10 @@ test.describe('narrow touch navigation', () => {
       await expect(cover).toHaveAttribute('aria-pressed', 'true')
       await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible()
     }
+
+    const canyon = page.getByRole('img', { name: /golden light winds between dark red sandstone/ })
+    await expect.poll(() => canyon.evaluate(img => img instanceof HTMLImageElement && img.naturalWidth > 0))
+      .toBe(true)
   })
 
   test('opens Gear below the header and restores the section on reload', async ({ page }) => {
