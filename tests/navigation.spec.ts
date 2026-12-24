@@ -45,8 +45,39 @@ test('shows the new visual essays with their full story copy', async ({ page }) 
   }
 })
 
+test('opens a new filmstrip photo and lists it in its gallery category', async ({ page }) => {
+  await page.goto('/')
+  const photo = 'View fullsize Green Banks of Rainbow Falls'
+
+  await page.getByRole('region', { name: 'Gallery' }).getByRole('button', { name: photo }).click()
+  const viewer = page.getByRole('dialog')
+  await expect(viewer.getByRole('img', { name: /waterfall drops/ })).toBeVisible()
+  await viewer.getByRole('button', { name: 'Close photo' }).click()
+
+  await primaryNav(page).getByRole('button', { name: 'Gallery' }).click()
+  await page.getByRole('button', { name: 'Hawaiʻi & Tropics' }).click()
+  await expect(page.getByRole('button', { name: photo })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'View fullsize Burrard Bridge After Dark' })).toHaveCount(0)
+})
+
 test.describe('narrow touch navigation', () => {
   test.use({ viewport: { width: 320, height: 800 }, hasTouch: true })
+
+  test('keeps the added homepage covers reachable on a narrow phone', async ({ page }) => {
+    await page.goto('/')
+    const covers = page.getByRole('group', { name: 'Choose featured slide' })
+    for (const title of [
+      'Last Light on Okanagan Lake',
+      'Celebration of Light Over English Bay',
+      'Alpenglow Across the Water',
+    ]) {
+      const cover = covers.getByRole('button', { name: new RegExp(title) })
+      await expect(cover).toBeInViewport({ ratio: 1 })
+      await cover.tap()
+      await expect(cover).toHaveAttribute('aria-pressed', 'true')
+      await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible()
+    }
+  })
 
   test('opens Gear below the header and restores the section on reload', async ({ page }) => {
     await page.goto('/')
