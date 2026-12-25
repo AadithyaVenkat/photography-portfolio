@@ -2477,6 +2477,22 @@ export const photos: Photo[] = [
     source: INSTAGRAM,
     sample: false,
   },
+  {
+    id: 'IMG_3728',
+    plate: 'Plate 131 · Crater Lake',
+    location: 'Crater Lake National Park, Oregon',
+    title: 'Where the Shore Meets the Blue',
+    category: 'west-parks',
+    image: 'images/crater-lake/IMG_3728.jpg',
+    width: 2400,
+    height: 1600,
+    alt: 'Evergreens and a steep rocky slope descend to a narrow strip of pale shoreline beside deep blue Crater Lake',
+    story: 'From above, a thin line of pale rock separates the green slope from the lake’s deep blue.',
+    fieldNote: 'Crater Lake National Park — Looking down the rocky slope to the waterline.',
+    author: AUTHOR,
+    source: INSTAGRAM,
+    sample: false,
+  },
 ]
 
 export function imageSource(photo: Photo): string {
