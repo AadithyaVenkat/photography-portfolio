@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
-import { ArrowLeft, ArrowRight, Pause, Play, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Menu, Pause, Play, X } from 'lucide-react'
 import { WallDisplay } from './WallDisplay'
 import {
   aboutPortrait,
@@ -61,6 +61,7 @@ export function PortfolioApp() {
     return 'home'
   })
   const [scrolled, setScrolled] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
   const [category, setCategory] = useState<Category | 'all'>('all')
   const [lightbox, setLightbox] = useState<LightboxState | null>(null)
   const [heroIndex, setHeroIndex] = useState(0)
@@ -70,6 +71,8 @@ export function PortfolioApp() {
     if (typeof window === 'undefined') return false
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches
   })
+  const headerRef = useRef<HTMLElement>(null)
+  const menuToggleRef = useRef<HTMLButtonElement>(null)
   const openerRef = useRef<HTMLButtonElement | null>(null)
   const closeBtnRef = useRef<HTMLButtonElement | null>(null)
   const stripViewportRef = useRef<HTMLDivElement | null>(null)
@@ -155,6 +158,28 @@ export function PortfolioApp() {
   }, [])
 
   useEffect(() => {
+    if (!menuOpen) return
+
+    const mobileNav = window.matchMedia(
+      '(pointer: coarse) and (max-width: 600px), (pointer: coarse) and (max-width: 960px) and (max-height: 500px)',
+    )
+    const onBreakpointChange = () => {
+      if (!mobileNav.matches) setMenuOpen(false)
+    }
+    const onOutsidePointerDown = (event: PointerEvent) => {
+      if (event.target instanceof Node && !headerRef.current?.contains(event.target)) {
+        setMenuOpen(false)
+      }
+    }
+    mobileNav.addEventListener('change', onBreakpointChange)
+    document.addEventListener('pointerdown', onOutsidePointerDown)
+    return () => {
+      mobileNav.removeEventListener('change', onBreakpointChange)
+      document.removeEventListener('pointerdown', onOutsidePointerDown)
+    }
+  }, [menuOpen])
+
+  useEffect(() => {
     const { hash } = window.location
     if (hash !== '#about-me' && hash !== '#gear') return
 
@@ -235,6 +260,7 @@ export function PortfolioApp() {
   }, [page, lightbox, stripPaused, prefersReducedMotion])
 
   function navigateTo(nextPage: PageView) {
+    setMenuOpen(false)
     setPage(nextPage)
     const url = new URL(window.location.href)
     if (nextPage === 'home') {
@@ -317,7 +343,19 @@ export function PortfolioApp() {
       </a>
 
       {/* Minimalist Top Navigation (Scott Kranz header layout + Instagram) */}
-      <header className={`site-nav ${solidNav ? 'is-scrolled' : ''}`}>
+      <header
+        className={`site-nav ${solidNav ? 'is-scrolled' : ''}`}
+        ref={headerRef}
+        onBlur={event => {
+          if (menuOpen && !event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false)
+        }}
+        onKeyDown={event => {
+          if (!menuOpen || event.key !== 'Escape') return
+          event.preventDefault()
+          menuToggleRef.current?.focus({ preventScroll: true })
+          setMenuOpen(false)
+        }}
+      >
         <button
           type="button"
           className="brand-wordmark"
@@ -333,7 +371,32 @@ export function PortfolioApp() {
           />
         </button>
 
-        <nav className="nav-links" aria-label="Primary navigation">
+        <button
+          type="button"
+          className="nav-toggle"
+          ref={menuToggleRef}
+          aria-label="Menu"
+          aria-controls="primary-navigation"
+          aria-expanded={menuOpen}
+          onClick={event => {
+            event.currentTarget.focus({ preventScroll: true })
+            setMenuOpen(open => !open)
+          }}
+        >
+          {menuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+        </button>
+
+        <nav
+          id="primary-navigation"
+          className="nav-links"
+          aria-label="Primary navigation"
+          onClick={event => {
+            if (menuOpen && event.target instanceof Element && event.target.closest('a, button')) {
+              menuToggleRef.current?.focus({ preventScroll: true })
+              setMenuOpen(false)
+            }
+          }}
+        >
           <button
             type="button"
             className="nav-btn"
@@ -378,6 +441,7 @@ export function PortfolioApp() {
             title="Instagram (@aadithyaphotography)"
           >
             <InstagramIcon size={17} />
+            <span className="nav-social-label">Instagram</span>
           </a>
         </nav>
       </header>

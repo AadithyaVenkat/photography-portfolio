@@ -27,7 +27,7 @@ export function WallDisplay() {
       <div className="stories-intro">
         <p className="section-kicker">Print Preview</p>
         <h1 className="section-title" id="wall-display-heading">Wall Display</h1>
-        <p>Choose a photograph to see it framed above a sofa as a 36 × 24-inch print.</p>
+        <p>Pick a favorite and see how it looks in a living room as a framed 36 × 24-inch print.</p>
       </div>
 
       <div className="wall-print-grid">

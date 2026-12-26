@@ -10,7 +10,7 @@ To run the UI tests, have Google Chrome installed and run `npm test`. Playwright
 
 ## Edit the journal
 
-The top navigation links to the detailed About Me and camera gear sections on the homepage (`#about-me` and `#gear`).
+The top navigation links to the detailed About Me and camera gear sections on the homepage (`#about-me` and `#gear`). Phone-sized touch layouts group the same links in a hamburger menu; desktop layouts keep the links visible.
 
 In `src/photos.ts`, `photos` contains image metadata, captions, alternative text, and source credits. `journalStories` controls each essay's title, opening passage, interlude, closing note, color treatment, and ordered `photoIds`.
 

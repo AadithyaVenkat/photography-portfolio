@@ -15,8 +15,10 @@ async function expectBelowHeader(page: Page, heading: Locator) {
 }
 
 test('opens the photo-banner About Me section by keyboard from the Gallery', async ({ page }) => {
+  await page.setViewportSize({ width: 827, height: 800 })
   await page.goto('/?page=gallery')
   await expect(page.getByRole('heading', { name: 'Gallery', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Menu', exact: true })).toBeHidden()
 
   await primaryNav(page).getByRole('link', { name: 'About Me' }).press('Enter')
 
@@ -84,7 +86,15 @@ test.describe('narrow touch navigation', () => {
   test.use({ viewport: { width: 320, height: 800 }, hasTouch: true })
 
   test('fits the framed wall preview on a narrow phone', async ({ page }) => {
-    await page.goto('/?page=wall-display')
+    await page.goto('/')
+    const menu = page.getByRole('button', { name: 'Menu', exact: true })
+    await expect(primaryNav(page)).toBeHidden()
+    await menu.tap()
+    await expect(menu).toHaveAttribute('aria-expanded', 'true')
+    await primaryNav(page).getByRole('button', { name: 'Wall Display' }).tap()
+    await expect(page).toHaveURL(/\?page=wall-display$/)
+    await expect(menu).toHaveAttribute('aria-expanded', 'false')
+    await expect(primaryNav(page)).toBeHidden()
     await expectBelowHeader(page, page.getByRole('heading', { name: 'Wall Display' }))
     await page.getByRole('button', { name: 'Preview A Thread of Gold on a wall' }).tap()
     const preview = page.getByRole('dialog', { name: 'A Thread of Gold' })
@@ -93,6 +103,28 @@ test.describe('narrow touch navigation', () => {
     await expect(preview.getByText(/36 × 24 inches/)).toBeInViewport({ ratio: 1 })
     await preview.getByRole('button', { name: 'Close wall preview' }).tap()
     await expect(preview).toBeHidden()
+  })
+
+  test('dismisses the landscape phone menu with Escape or an outside tap', async ({ page }) => {
+    await page.setViewportSize({ width: 667, height: 375 })
+    await page.goto('/')
+    const menu = page.getByRole('button', { name: 'Menu', exact: true })
+    await menu.press('Enter')
+    await expect(menu).toHaveAttribute('aria-expanded', 'true')
+    await page.keyboard.press('Tab')
+    await expect(primaryNav(page).getByRole('button', { name: 'Home' })).toBeFocused()
+    const instagram = primaryNav(page).getByRole('link', { name: /Instagram/ })
+    await instagram.scrollIntoViewIfNeeded()
+    await expect(instagram).toBeInViewport({ ratio: 1 })
+    await page.keyboard.press('Escape')
+    await expect(menu).toBeFocused()
+    await expect(primaryNav(page)).toBeHidden()
+
+    await menu.tap()
+    await expect(primaryNav(page)).toBeVisible()
+    await page.touchscreen.tap(2, 120)
+    await expect(menu).toHaveAttribute('aria-expanded', 'false')
+    await expect(primaryNav(page)).toBeHidden()
   })
 
   test('keeps the added homepage covers reachable on a narrow phone', async ({ page }) => {
@@ -138,11 +170,14 @@ test.describe('narrow touch navigation', () => {
 
   test('opens Gear below the header and restores the section on reload', async ({ page }) => {
     await page.goto('/')
+    const menu = page.getByRole('button', { name: 'Menu', exact: true })
+    await menu.tap()
     const link = primaryNav(page).getByRole('link', { name: 'Gear', exact: true })
     await expect(link).toBeInViewport({ ratio: 1 })
     await link.tap()
 
     await expect(page).toHaveURL(/\/#gear$/)
+    await expect(primaryNav(page)).toBeHidden()
     const gear = page.getByRole('region', { name: 'Camera & lenses' })
     const heading = gear.getByRole('heading', { name: 'Camera & lenses' })
     await expectBelowHeader(page, heading)
