@@ -1491,6 +1491,20 @@ a:focus-visible {
   }
 }
 
+@media (max-width: 600px), (max-width: 860px) and (max-height: 500px) {
+  .hero-banner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    gap: 24px;
+    padding-bottom: 22px;
+  }
+  .hero-credit-bar {
+    position: relative;
+    inset: auto;
+  }
+}
+
 @media (max-width: 600px) {
   html {
     scroll-padding-top: 128px;
@@ -1544,13 +1558,28 @@ a:focus-visible {
   }
   .hero-banner {
     min-height: 82svh;
-    padding: 120px 5% 96px;
+    padding: 128px 5% 22px;
   }
   .hero-content {
     padding-inline: 0;
   }
+  .hero-subtitle {
+    margin-bottom: 24px;
+  }
+  .hero-actions .ghost-cta {
+    padding-inline: 16px;
+  }
   .hero-arrow {
     display: none;
+  }
+  .hero-carousel-controls {
+    gap: 12px;
+  }
+  .hero-pause-btn {
+    min-height: 44px;
+  }
+  .hero-dots {
+    gap: 0 8px;
   }
   .hero-dot {
     width: 18px;

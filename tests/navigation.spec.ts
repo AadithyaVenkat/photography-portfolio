@@ -84,6 +84,26 @@ test.describe('narrow touch navigation', () => {
       .toBe(true)
   })
 
+  for (const viewport of [{ width: 320, height: 568 }, { width: 667, height: 375 }]) {
+    test(`keeps carousel controls clear of the photo button at ${viewport.width}×${viewport.height}`, async ({ page }) => {
+      await page.setViewportSize(viewport)
+      await page.goto('/')
+
+      await page.getByRole('button', { name: /Slide \d+: Celebration of Light Over English Bay/ }).tap()
+      await expect(page.getByRole('heading', { name: 'Celebration of Light Over English Bay' })).toBeVisible()
+      const fullsize = page.getByRole('button', { name: 'View Fullsize', exact: true })
+      const controls = page.getByRole('group', { name: 'Choose featured slide' })
+      await expect.poll(async () => {
+        const button = await fullsize.boundingBox()
+        const dots = await controls.boundingBox()
+        return !!button && !!dots && button.y + button.height <= dots.y
+      }).toBe(true)
+
+      await fullsize.tap()
+      await expect(page.getByRole('dialog', { name: 'Celebration of Light Over English Bay' })).toBeVisible()
+    })
+  }
+
   test('opens Gear below the header and restores the section on reload', async ({ page }) => {
     await page.goto('/')
     const link = primaryNav(page).getByRole('link', { name: 'Gear', exact: true })
