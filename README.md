@@ -17,3 +17,5 @@ In `src/photos.ts`, `photos` contains image metadata, captions, alternative text
 Place your photographs in `public/images/` and add a 900px-wide variant at the matching path under `public/images-900/`. Supply the full image dimensions, descriptive alt text, your name and source URL, and set `sample` to `false` for your own work.
 
 In `src/PortfolioApp.tsx`, `heroSlides` and `stripPhotos` select the ordered photo IDs for the homepage covers and filmstrip. The viewer supports arrow keys, Escape, and returning focus to the opening button.
+
+The Wall Display page (`?page=wall-display`) uses `wallPhotoIds` in `src/WallDisplay.tsx` to select prints. Its photorealistic room backdrop is in `src/wall-room.webp`. The framed 36 × 24-inch mockups preserve each photo's full composition with matting where needed. The preview is not shown at physical scale.

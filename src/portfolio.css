@@ -1215,6 +1215,125 @@ a:focus-visible {
 }
 
 /* ==========================================================================
+   Wall Display
+   ========================================================================== */
+.wall-print-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
+.wall-print-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 10px;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.wall-print-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  height: auto;
+  object-fit: contain;
+  background: var(--surface-alt);
+  outline: 1px solid oklch(0 0 0 / 0.1);
+  outline-offset: -1px;
+}
+
+.wall-preview {
+  width: min(780px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: clamp(12px, 3vw, 24px);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--surface);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.wall-preview::backdrop {
+  background: rgba(16, 22, 19, 0.76);
+}
+
+body:has(.wall-preview[open]) {
+  overflow: hidden;
+}
+
+.wall-preview-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.wall-preview-heading h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(15px, 3vw, 20px);
+  line-height: 1.35;
+}
+
+.wall-preview-close {
+  flex: 0 0 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 1px solid var(--line);
+}
+
+.wall-scene {
+  position: relative;
+  width: min(100%, max(260px, calc((100dvh - 132px) * 800 / 470)));
+  aspect-ratio: 800 / 470;
+  margin-inline: auto;
+  border: 1px solid var(--line);
+  background: #e8dcce url('./wall-room.webp') center / cover no-repeat;
+  container-type: inline-size;
+}
+
+.wall-print-frame {
+  position: absolute;
+  inset: 7% 35% auto;
+  border: clamp(2px, 0.8cqw, 6px) solid;
+  border-color: #4a4137 #302b25 #211c17 #3d352d;
+  box-shadow: 1px 2px 4px rgba(28, 24, 19, 0.28), 3px 6px 12px rgba(28, 24, 19, 0.18);
+}
+
+.wall-print-area {
+  aspect-ratio: 3 / 2;
+  background: #f7f3ea;
+}
+
+.wall-print-area img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.wall-preview-size {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (hover: hover) {
+  .wall-print-card:hover,
+  .wall-preview-close:hover {
+    border-color: var(--accent);
+  }
+}
+
+/* ==========================================================================
    CONTACT BAND & FOOTER
    ========================================================================== */
 .contact-band {
@@ -1478,6 +1597,9 @@ a:focus-visible {
   .stills-grid {
     columns: 2 220px;
   }
+  .wall-print-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .gear-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1508,6 +1630,9 @@ a:focus-visible {
 @media (max-width: 600px) {
   html {
     scroll-padding-top: 128px;
+  }
+  .site-nav {
+    column-gap: 8px;
   }
   .about-poster {
     width: 100%;
@@ -1550,11 +1675,12 @@ a:focus-visible {
     color: rgba(255, 255, 255, 0.8);
   }
   .nav-links {
-    gap: 0 6px;
+    gap: 0 4px;
   }
   .nav-links a,
   .nav-btn {
     min-height: 44px;
+    letter-spacing: 0.1em;
   }
   .hero-banner {
     min-height: 82svh;
@@ -1626,6 +1752,9 @@ a:focus-visible {
   }
   .stills-grid {
     columns: 1;
+  }
+  .wall-print-grid {
+    grid-template-columns: 1fr;
   }
   .gear-section {
     padding: 56px 5% 64px;

@@ -60,8 +60,40 @@ test('opens a new filmstrip photo and lists it in its gallery category', async (
   await expect(page.getByRole('button', { name: 'View fullsize Burrard Bridge After Dark' })).toHaveCount(0)
 })
 
+test('opens a framed 36 × 24 print and returns keyboard focus on close', async ({ page }) => {
+  await page.goto('/')
+  const wallLink = primaryNav(page).getByRole('button', { name: 'Wall Display' })
+  await wallLink.press('Enter')
+  await expect(page).toHaveURL(/\?page=wall-display$/)
+  await expect(wallLink).toHaveAttribute('aria-current', 'page')
+
+  const opener = page.getByRole('button', { name: 'Preview The Lava Coast at Dusk on a wall' })
+  await opener.press('Enter')
+  const preview = page.getByRole('dialog', { name: 'The Lava Coast at Dusk' })
+  await expect(preview.getByText(/36 × 24 inches/)).toBeVisible()
+  await expect(preview.getByRole('img')).toHaveCSS('object-fit', 'contain')
+  const print = await preview.locator('.wall-print-area').boundingBox()
+  expect(print && print.width / print.height).toBeCloseTo(36 / 24, 2)
+
+  await page.keyboard.press('Escape')
+  await expect(preview).toBeHidden()
+  await expect(opener).toBeFocused()
+})
+
 test.describe('narrow touch navigation', () => {
   test.use({ viewport: { width: 320, height: 800 }, hasTouch: true })
+
+  test('fits the framed wall preview on a narrow phone', async ({ page }) => {
+    await page.goto('/?page=wall-display')
+    await expectBelowHeader(page, page.getByRole('heading', { name: 'Wall Display' }))
+    await page.getByRole('button', { name: 'Preview A Thread of Gold on a wall' }).tap()
+    const preview = page.getByRole('dialog', { name: 'A Thread of Gold' })
+    await expect(preview.locator('.wall-scene')).toBeInViewport({ ratio: 1 })
+    await expect(preview.getByRole('img')).toBeInViewport({ ratio: 1 })
+    await expect(preview.getByText(/36 × 24 inches/)).toBeInViewport({ ratio: 1 })
+    await preview.getByRole('button', { name: 'Close wall preview' }).tap()
+    await expect(preview).toBeHidden()
+  })
 
   test('keeps the added homepage covers reachable on a narrow phone', async ({ page }) => {
     await page.goto('/')

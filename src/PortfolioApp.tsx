@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { ArrowLeft, ArrowRight, Pause, Play, X } from 'lucide-react'
+import { WallDisplay } from './WallDisplay'
 import {
   aboutPortrait,
   categoryLabels,
@@ -34,7 +35,7 @@ function InstagramIcon({ size = 16 }: { size?: number }) {
   )
 }
 
-type PageView = 'home' | 'gallery' | 'stories'
+type PageView = 'home' | 'gallery' | 'stories' | 'wall-display'
 
 interface LightboxState {
   sequence: Photo[]
@@ -56,7 +57,7 @@ export function PortfolioApp() {
     if (typeof window === 'undefined') return 'home'
     const param = new URLSearchParams(window.location.search).get('page')
     if (param === 'gallery' || param === 'stills') return 'gallery'
-    if (param === 'stories') return 'stories'
+    if (param === 'stories' || param === 'wall-display') return param
     return 'home'
   })
   const [scrolled, setScrolled] = useState(false)
@@ -359,6 +360,14 @@ export function PortfolioApp() {
           </button>
           <a href={page === 'home' ? '#about-me' : './#about-me'}>About Me</a>
           <a href={page === 'home' ? '#gear' : './#gear'}>Gear</a>
+          <button
+            type="button"
+            className="nav-btn"
+            aria-current={page === 'wall-display' ? 'page' : undefined}
+            onClick={() => navigateTo('wall-display')}
+          >
+            Wall Display
+          </button>
           <a href="mailto:aadithyavenkat@gmail.com">Contact</a>
           <a
             className="nav-social-link"
@@ -975,6 +984,7 @@ export function PortfolioApp() {
             </div>
           </section>
         )}
+        {page === 'wall-display' && <WallDisplay />}
       </main>
 
       <footer className="site-footer">
