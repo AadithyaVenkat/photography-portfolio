@@ -153,8 +153,11 @@ test.describe('narrow touch navigation', () => {
       await page.setViewportSize(viewport)
       await page.goto('/')
 
-      await page.getByRole('button', { name: /Slide \d+: Celebration of Light Over English Bay/ }).tap()
-      await expect(page.getByRole('heading', { name: 'Celebration of Light Over English Bay' })).toBeVisible()
+      await expect(page.getByRole('heading', { name: 'Midnight in Gold' })).toBeVisible()
+      const fireworks = page.getByRole('region', { name: 'Featured photography showcase' })
+        .getByRole('img', { name: /Golden fireworks arc from the Space Needle/ })
+      await expect.poll(() => fireworks.evaluate(img => img instanceof HTMLImageElement && img.naturalWidth > 0))
+        .toBe(true)
       const fullsize = page.getByRole('button', { name: 'View Fullsize', exact: true })
       const controls = page.getByRole('group', { name: 'Choose featured slide' })
       await expect.poll(async () => {
@@ -164,7 +167,7 @@ test.describe('narrow touch navigation', () => {
       }).toBe(true)
 
       await fullsize.tap()
-      await expect(page.getByRole('dialog', { name: 'Celebration of Light Over English Bay' })).toBeVisible()
+      await expect(page.getByRole('dialog', { name: 'Midnight in Gold' })).toBeVisible()
     })
   }
 

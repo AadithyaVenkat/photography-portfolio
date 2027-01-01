@@ -86,6 +86,7 @@ export function PortfolioApp() {
   const heroSlides = useMemo(
     () =>
       [
+        'DSC00348',
         'DSC07252',
         'DSC05237',
         'FireFall_Yosemite',
@@ -93,7 +94,6 @@ export function PortfolioApp() {
         'DSC09829',
         'Penny_Backer_Texas',
         'DSC05891',
-        'DSC09831-2',
         'IMG_0004',
         'DSC00651',
         'DSC06159',
@@ -109,6 +109,7 @@ export function PortfolioApp() {
   const stripPhotos = useMemo(
     () =>
       [
+        'DSC00348',
         'DSC09784',
         'DSC09507',
         'IMG_2755',
